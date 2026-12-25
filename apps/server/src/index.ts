@@ -40,10 +40,14 @@ try {
   }
   process.once('SIGINT', stop)
   process.once('SIGTERM', stop)
-} catch {
-  console.error(
-    'Database startup failed. Check the Atlas network, credentials and indexes.',
-  )
+} catch (error) {
+  // Log only the failure category. Driver messages can contain connection details.
+  const failure = error instanceof mongoose.Error.MongooseServerSelectionError
+    ? 'Atlas server selection failed. Check network access and cluster availability.'
+    : error instanceof mongoose.mongo.MongoServerError && error.code === 18
+      ? 'Atlas authentication failed. Check the database user and URI encoding.'
+      : 'Database startup failed. Check the connection settings and indexes.'
+  console.error(failure)
   await mongoose.disconnect()
   process.exitCode = 1
 }

@@ -16,6 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npm test
+      # Download and verify the MongoDB binary before parallel test workers start.
       - run: npm run test:production
+      - run: npm test
       - run: npm run eval:replay

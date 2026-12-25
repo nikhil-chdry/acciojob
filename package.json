@@ -26,7 +26,7 @@
   "devDependencies": {
     "@modelcontextprotocol/inspector": "^2.20.0",
     "@types/node": "^20",
-    "mongodb-memory-server-core": "^10.2.0",
+    "mongodb-memory-server-core": "^12.1.0",
     "playwright-core": "^1.66.1",
     "tsx": "^4.20.0",
     "typescript": "^5.9.3"

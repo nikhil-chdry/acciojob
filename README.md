@@ -197,7 +197,7 @@ npm run db:validate
 npm test
 ```
 
-Tests start an ephemeral local MongoDB on loopback and never use Atlas credentials. The first run downloads the MongoDB binary (about 600 MB on Windows). Tests compare every dish and restaurant with the supplied JSON, check a second import for duplicates and verify that an edited price is restored.
+Tests start an ephemeral local MongoDB on loopback and never use Atlas credentials. The first run downloads the MongoDB binary (about 882 MB on Windows). Tests compare every dish and restaurant with the supplied JSON, check a second import for duplicates and verify that an edited price is restored.
 
 ## Seed MongoDB Atlas
 

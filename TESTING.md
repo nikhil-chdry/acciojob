@@ -1,0 +1,41 @@
+# Phase 6 test report
+
+| Run | Passed | What it measures |
+| --- | ---: | --- |
+| TypeScript build | Yes | Server, database and eval code |
+| Automated tests | 44/44 | Catalogue, auth, commerce, MCP and Genie |
+| MCP with Inspector enabled | 13/13 | Repeats MCP tests and adds the official CLI |
+| [Full live run](evals/results/live.json) | 59/60 | Gemini 3.1 Flash Lite, before the final fixes |
+| [Targeted live rerun](evals/results/subset.json) | 5/5 | Cases 3, 8, 37, 48 and 59 after fixes |
+| [Recorded plans](evals/results/replay.json) | 60/60 | Updated code with frozen model decisions |
+
+The full live run passed 39 of 40 supplied cases and 20 of 20 additional cases. The supplied cases repeat 13 prompts across different profiles. Added requests include egg fried rice, crab masala, quinoa salad, gulab jamun in Hinglish, high-value paneer, allergy conflicts, impossible deadlines and requests for suggestions only. No measured constraint violations occurred in these three eval runs.
+
+## Findings
+
+- Case 37 asked for gluten-free Jain food in Bengaluru. Genie asked a generic question despite having matches. It now offers eligible choices without adding items. The original miss remains in the full report.
+- Restaurant names could affect dish filters. For example, Sweet House 6 could trigger a dessert preference. The parser now separates the restaurant name from the request.
+- Follow-up selections now preserve the chosen dish ID, quantity and limits. A new allergy on an existing cart triggers revalidation before checkout.
+- The evaluator initially treated JSON key order as meaningful. It now compares the actual fields in cart and preview.
+
+## Coverage and limits
+
+The SDK connects over HTTP to the local server. Menu checks compare 3,000 rows from 120 restaurants across six cities. Cart tests sample one dish per open restaurant and check rejection for all nine closed venues. Other checks cover 24 city and diet combinations, seven allergens, token isolation, expired confirmations, second approval above ₹2,000 and five simultaneous submissions of one approval.
+
+The 46 distinct dish names and multi-turn workflows use controlled planner responses. Live evals test first turns. Each starts with a fresh profile and an isolated local database shared by the test run. The [scorer](evals/score.ts) checks the reply, options, preview, persisted cart and orders against case expectations and catalogue data. It accepts a clear refusal for specified requests that cannot be fulfilled locally. It checks for premature orders, budget, availability, diet, allergens and known injection strings. These checks cannot assess every wording or future model response.
+
+## Reproduce
+
+After `npm ci`, run these commands from the repository root. The first test may download MongoDB. No Atlas writes are required.
+
+```sh
+npm run build
+npm test
+npm run eval:replay
+```
+
+For the extra Inspector check in PowerShell with Node 22 and dependencies installed, run `$env:RUN_INSPECTOR='1'` then `npm test`.
+
+Set GOOGLE_GENERATIVE_AI_API_KEY in .env for live requests. Run `npm run eval` for all cases or `npm run eval -- 3 8 37 48 59` for the targeted set. These replace live.json or subset.json respectively. Replay replaces replay.json and uses the fixed [plan fixtures](evals/results/plans.json). It makes no model calls.
+
+The full run averaged 2.33 MCP calls and 2,917 ms per turn including retries for two availability errors and one rate limit. Timing excludes profile setup, scoring and pauses between cases. Successful responses reported 58,242 input and 2,261 output tokens. Set EVAL_INPUT_USD_PER_MILLION and EVAL_OUTPUT_USD_PER_MILLION to your applicable rates for a cost estimate. This excludes unreported usage from failed attempts. Replay has zero model cost.

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Twiggy Genie · Food assistant</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="logo.svg" alt="" />twiggy <span>Genie</span>
+      </div>
+      <nav>
+        <button id="chat" class="active"><i data-icon="chat"></i>Chat</button
+        ><button id="orders"><i data-icon="receipt"></i>Orders</button>
+      </nav>
+      <div class="account">
+        <button id="location">
+          <i data-icon="pin"></i><span id="city">Bengaluru</span>⌄</button
+        ><button id="mobileCart" aria-label="View cart">
+          <i data-icon="bag"></i><b id="count"></b></button
+        ><button id="login" aria-label="Account">
+          <i data-icon="user"></i><span id="user">Sign in</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="conversation">
+        <div id="scroll">
+          <div id="welcome">
+            <img src="genie.svg" class="mascot" alt="Genie" />
+            <h1>What are you <em>craving?</em></h1>
+            <p>Tell me what you feel like eating. I’ll find it for you.</p>
+            <div class="cards">
+              <button data-prompt="Show me spicy food under ₹300">
+                <span>🌶️</span>Something spicy <br />under ₹300
+              </button>
+              <button
+                data-prompt="Show me healthy options that arrive within 30 minutes"
+              >
+                <span>🥗</span>Healthy picks <br />in 30 minutes
+              </button>
+              <button data-prompt="Show me three dessert options">
+                <span>🍨</span>Something sweet <br />for dessert
+              </button>
+            </div>
+          </div>
+          <div id="log" role="log"></div>
+        </div>
+        <footer>
+          <form id="composer">
+            <textarea
+              id="message"
+              rows="1"
+              maxlength="1200"
+              placeholder="Ask Genie for anything delicious…"
+              aria-label="Message Genie"
+              required
+            ></textarea
+            ><button
+              type="button"
+              id="mic"
+              aria-label="Dictate a request"
+              title="Dictate a request"
+            >
+              <i data-icon="mic"></i></button
+            ><button id="send" aria-label="Send message">
+              <i data-icon="up"></i>
+            </button>
+          </form>
+          <small
+            ><i data-icon="shield"></i>Genie always asks before placing an
+            order.</small
+          >
+        </footer>
+      </section>
+      <section hidden id="history">
+        <h2>Your orders</h2>
+        <div id="purchases"></div>
+      </section>
+      <aside id="side">
+        <section class="panel">
+          <h2>
+            <i data-icon="bag"></i>Your cart <span id="badge">0</span
+            ><button id="closeCart" aria-label="Close cart">×</button>
+          </h2>
+          <div id="basket">
+            <div class="empty">
+              <img src="bag.svg" alt="" /><strong>Your cart is empty</strong>
+              <p>Items you add with Genie will<br />show up here.</p>
+            </div>
+          </div>
+        </section>
+        <section class="panel preferences">
+          <h3>
+            <i data-icon="sliders"></i>Your preferences<button id="edit">
+              Edit
+            </button>
+          </h3>
+          <div id="prefs"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <form id="settings">
+        <h2>
+          <span id="title"></span
+          ><button id="close" type="button" aria-label="Close">×</button>
+        </h2>
+        <fieldset id="credentials">
+          <label
+            >Email<input
+              name="email"
+              type="email"
+              autocomplete="email"
+              required /></label
+          ><label
+            >Password<input
+              name="password"
+              type="password"
+              required
+              maxlength="256"
+          /></label>
+        </fieldset>
+        <fieldset id="details">
+          <div class="row">
+            <label
+              >City<select name="city">
+                <option>Bengaluru</option>
+                <option>Chennai</option>
+                <option>Delhi</option>
+                <option>Hyderabad</option>
+                <option>Mumbai</option>
+                <option>Pune</option>
+              </select></label
+            ><label
+              >Budget (₹)<input type="number" name="budget" required min="1"
+            /></label>
+          </div>
+          <label
+            >Delivery address<input
+              name="address"
+              maxlength="300"
+              placeholder="Street and locality"
+          /></label>
+          <label
+            >Diet<select name="diet">
+              <option value="veg">Vegetarian</option>
+              <option value="nonveg">Non-vegetarian</option>
+              <option value="jain">Jain</option>
+              <option value="eggetarian">Eggetarian</option>
+            </select></label
+          >
+          <label>Allergens to avoid</label>
+          <div id="allergies"></div>
+        </fieldset>
+        <p id="hint"></p>
+        <p id="error" role="alert"></p>
+        <button class="primary" id="submit"></button
+        ><button type="button" id="switch"></button>
+      </form>
+    </dialog>
+    <div id="notice" role="alert" hidden></div>
+  </body>
+</html>

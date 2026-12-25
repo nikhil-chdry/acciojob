@@ -1,0 +1,37 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "test:production": "node evals/production.mjs",
+    "demo": "node --env-file=.env --import tsx evals/demo.mjs",
+    "test:web": "node --import tsx evals/web.mjs",
+    "eval": "node --env-file=.env --import tsx evals/run.ts",
+    "eval:replay": "tsx evals/run.ts --replay",
+    "db:validate": "tsx packages/database/src/validate.ts",
+    "db:seed": "node --env-file=.env --import tsx packages/database/src/seed.ts",
+    "check": "tsc --noEmit",
+    "test": "tsx --test packages/database/src/catalog.test.ts apps/server/src/auth.test.ts apps/server/src/commerce.test.ts apps/server/src/mcp.test.ts apps/server/src/genie.test.ts",
+    "dev": "node --env-file=.env --import tsx apps/server/src/index.ts",
+    "build": "tsc --outDir dist",
+    "start": "node dist/apps/server/src/index.js"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^2.20.0",
+    "@types/node": "^20",
+    "mongodb-memory-server-core": "^10.2.0",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1"
+  }
+}

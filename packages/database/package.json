@@ -1,0 +1,9 @@
+{
+  "name": "@twiggy/database",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "mongoose": "^8.20.0",
+    "zod": "^4.1.0"
+  }
+}

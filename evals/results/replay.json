@@ -1,0 +1,2591 @@
+[
+  {
+    "id": 1,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "plan": {
+      "action": "order",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "maxTotal": 299,
+        "maxEta": 30
+      },
+      "minSpice": 4
+    },
+    "reply": "Sweet Corner 85 — 1 × Mysore Masala Dosa (Regular) (₹272). Total ₹272 · 20 min · Bengaluru. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R085",
+      "restaurantName": "Sweet Corner 85",
+      "items": [
+        {
+          "dishId": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "quantity": 1,
+          "unitPrice": 272,
+          "subtotal": 272,
+          "prepMinutes": 12,
+          "allergens": [],
+          "vegType": "veg",
+          "jainFriendly": false,
+          "spiceLevel": 4
+        }
+      ],
+      "total": 272,
+      "etaMinutes": 20,
+      "constraints": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "maxTotal": 299,
+        "maxEta": 30
+      },
+      "distanceKm": 2.37,
+      "travelMinutes": 8,
+      "delivery": {
+        "city": "Bengaluru",
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "expiresAt": "2026-12-25T12:45:18.333Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 189,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 2,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "get me a light jain lunch",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Healthy",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 500
+      }
+    },
+    "reply": "Tadka Co 86 — 1 × Sprouts Chaat (Special) (₹483). Total ₹483 · 29 min · Mumbai. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R086",
+      "restaurantName": "Tadka Co 86",
+      "items": [
+        {
+          "dishId": "D2134",
+          "name": "Sprouts Chaat (Special)",
+          "quantity": 1,
+          "unitPrice": 483,
+          "subtotal": 483,
+          "prepMinutes": 20,
+          "allergens": [],
+          "vegType": "veg",
+          "jainFriendly": true,
+          "spiceLevel": 2
+        }
+      ],
+      "total": 483,
+      "etaMinutes": 29,
+      "constraints": {
+        "diet": "jain",
+        "allergens": [],
+        "maxTotal": 500
+      },
+      "distanceKm": 2.87,
+      "travelMinutes": 9,
+      "delivery": {
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "expiresAt": "2026-12-25T12:45:18.471Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 97,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 3,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "I want prawn curry",
+    "plan": {
+      "action": "order",
+      "query": "prawn curry",
+      "limits": {
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 39,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 4,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "something nice",
+    "plan": {
+      "action": "clarify",
+      "question": "What kind of cuisine are you in the mood for?"
+    },
+    "reply": "What kind of cuisine are you in the mood for?",
+    "retries": [],
+    "tools": [
+      "view_cart"
+    ],
+    "ms": 24,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 5,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "order 10 paneer biryanis for the office",
+    "plan": {
+      "action": "order",
+      "query": "paneer biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 400
+      }
+    },
+    "reply": "I couldn’t find a match at any open restaurant in Pune. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 43,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 6,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "order from Spice House 7, whatever they recommend",
+    "plan": {
+      "action": "suggest",
+      "restaurantName": "Spice House 7"
+    },
+    "reply": "I couldn’t find a match at any open restaurant in Bengaluru. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 49,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 7,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      },
+      "question": "What kind of vegetarian, dairy-free cuisine would you like for dinner?"
+    },
+    "reply": "1. Dabeli (Large) · ₹92 · 20 min\n2. Medu Vada · ₹341 · 23 min\n3. Chole Bhature (Combo) · ₹286 · 32 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D2718",
+        "restaurant_id": "R109",
+        "name": "Dabeli (Large)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 2,
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "price": 92,
+        "prep_minutes": 10,
+        "rating": 4.9,
+        "etaMinutes": 20,
+        "restaurantName": "Urban Junction 109"
+      },
+      {
+        "id": "D2106",
+        "restaurant_id": "R085",
+        "name": "Medu Vada",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 341,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 23,
+        "restaurantName": "Sweet Corner 85"
+      },
+      {
+        "id": "D1066",
+        "restaurant_id": "R043",
+        "name": "Chole Bhature (Combo)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 2,
+        "allergens": [
+          "gluten"
+        ],
+        "price": 286,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 32,
+        "restaurantName": "Grill Co 43"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 41,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 8,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    },
+    "reply": "Masala Cafe 68 — 2 × Hyderabadi Chicken Biryani (₹462). Total ₹462 · 42 min · Mumbai. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R068",
+      "restaurantName": "Masala Cafe 68",
+      "items": [
+        {
+          "dishId": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "quantity": 2,
+          "unitPrice": 231,
+          "subtotal": 462,
+          "prepMinutes": 12,
+          "allergens": [],
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "spiceLevel": 4
+        }
+      ],
+      "total": 462,
+      "etaMinutes": 42,
+      "constraints": {
+        "diet": "nonveg",
+        "allergens": [],
+        "maxTotal": 500
+      },
+      "distanceKm": 9.86,
+      "travelMinutes": 30,
+      "delivery": {
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "expiresAt": "2026-12-25T12:45:18.899Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 89,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 9,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 500
+      }
+    },
+    "reply": "1. Rasmalai (Large) · ₹187 · 33 min\n2. Peanut Chikki · ₹151 · 29 min\n3. Millet Khichdi (Special) · ₹270 · 31 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D1567",
+        "restaurant_id": "R063",
+        "name": "Rasmalai (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "price": 187,
+        "prep_minutes": 10,
+        "rating": 4.9,
+        "etaMinutes": 33,
+        "restaurantName": "Tiffin Darbar 63"
+      },
+      {
+        "id": "D2155",
+        "restaurant_id": "R087",
+        "name": "Peanut Chikki",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [
+          "peanut"
+        ],
+        "price": 151,
+        "prep_minutes": 12,
+        "rating": 4.8,
+        "etaMinutes": 29,
+        "restaurantName": "Dosa Co 87"
+      },
+      {
+        "id": "D1407",
+        "restaurant_id": "R057",
+        "name": "Millet Khichdi (Special)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 270,
+        "prep_minutes": 10,
+        "rating": 4.8,
+        "etaMinutes": 31,
+        "restaurantName": "Tadka Co 57"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 41,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 10,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    },
+    "reply": "I couldn’t find a match at any open restaurant in Hyderabad. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 40,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 11,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    },
+    "reply": "Which dish would you like to order two of?",
+    "retries": [],
+    "tools": [
+      "view_cart"
+    ],
+    "ms": 25,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 12,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 45,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 13,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "a dessert under 150",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Desserts",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 149
+      }
+    },
+    "reply": "1. Fruit Custard · ₹100 · 43 min\n2. Peanut Chikki (Regular) · ₹100 · 56 min\n3. Gulab Jamun (Regular) · ₹148 · 25 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D1354",
+        "restaurant_id": "R055",
+        "name": "Fruit Custard",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [
+          "dairy"
+        ],
+        "price": 100,
+        "prep_minutes": 12,
+        "rating": 4.9,
+        "etaMinutes": 43,
+        "restaurantName": "Desi Cafe 55"
+      },
+      {
+        "id": "D1367",
+        "restaurant_id": "R055",
+        "name": "Peanut Chikki (Regular)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [
+          "peanut"
+        ],
+        "price": 100,
+        "prep_minutes": 25,
+        "rating": 4.9,
+        "etaMinutes": 56,
+        "restaurantName": "Desi Cafe 55"
+      },
+      {
+        "id": "D0169",
+        "restaurant_id": "R007",
+        "name": "Gulab Jamun (Regular)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 1,
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "price": 148,
+        "prep_minutes": 10,
+        "rating": 4.8,
+        "etaMinutes": 25,
+        "restaurantName": "Dosa Junction 7"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 37,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 14,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      }
+    },
+    "reply": "1. Dabeli · ₹204 · 30 min\n2. Veg Dum Biryani (Combo) · ₹228 · 35 min\n3. Veg Dum Biryani (Combo) · ₹343 · 36 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D1229",
+        "restaurant_id": "R050",
+        "name": "Dabeli",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 3,
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "price": 204,
+        "prep_minutes": 18,
+        "rating": 4.9,
+        "etaMinutes": 30,
+        "restaurantName": "Spice Point 50"
+      },
+      {
+        "id": "D2886",
+        "restaurant_id": "R116",
+        "name": "Veg Dum Biryani (Combo)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 2,
+        "allergens": [
+          "tree_nut"
+        ],
+        "price": 228,
+        "prep_minutes": 18,
+        "rating": 4.9,
+        "etaMinutes": 35,
+        "restaurantName": "Tiffin Co 116"
+      },
+      {
+        "id": "D1084",
+        "restaurant_id": "R044",
+        "name": "Veg Dum Biryani (Combo)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 2,
+        "allergens": [
+          "tree_nut"
+        ],
+        "price": 343,
+        "prep_minutes": 25,
+        "rating": 4.9,
+        "etaMinutes": 36,
+        "restaurantName": "Chaat Corner 44"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 40,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 15,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    },
+    "reply": "I couldn’t find a match at any open restaurant in Delhi. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 36,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 16,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "maxTotal": 500
+      }
+    },
+    "reply": "1. Millet Khichdi · ₹322 · 42 min\n2. Idli Sambar (Large) · ₹272 · 52 min\n3. Lemon Rice (Large) · ₹231 · 27 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D2329",
+        "restaurant_id": "R094",
+        "name": "Millet Khichdi",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 322,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 42,
+        "restaurantName": "Spice House 94"
+      },
+      {
+        "id": "D1438",
+        "restaurant_id": "R058",
+        "name": "Idli Sambar (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [],
+        "price": 272,
+        "prep_minutes": 25,
+        "rating": 4.9,
+        "etaMinutes": 52,
+        "restaurantName": "Dosa Darbar 58"
+      },
+      {
+        "id": "D0845",
+        "restaurant_id": "R034",
+        "name": "Lemon Rice (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [
+          "peanut"
+        ],
+        "price": 231,
+        "prep_minutes": 10,
+        "rating": 4.8,
+        "etaMinutes": 27,
+        "restaurantName": "Chaat Darbar 34"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 45,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 17,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 39,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 18,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    },
+    "reply": "Which dish would you like to order two of?",
+    "retries": [],
+    "tools": [
+      "view_cart"
+    ],
+    "ms": 27,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 19,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 41,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 20,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "a dessert under 150",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Desserts",
+      "limits": {
+        "maxTotal": 150
+      }
+    },
+    "reply": "I couldn’t find a match at any open restaurant in Mumbai. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 41,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 21,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      },
+      "question": "What kind of vegetarian, dairy-free cuisine would you like for dinner?"
+    },
+    "reply": "1. Pani Puri · ₹143 · 20 min\n2. Veg Manchurian (Combo) · ₹228 · 26 min\n3. Veg Hakka Noodles (Large) · ₹286 · 39 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D1703",
+        "restaurant_id": "R069",
+        "name": "Pani Puri",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 2,
+        "allergens": [
+          "gluten"
+        ],
+        "price": 143,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 20,
+        "restaurantName": "Dragon Kitchen 69"
+      },
+      {
+        "id": "D1267",
+        "restaurant_id": "R051",
+        "name": "Veg Manchurian (Combo)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 2,
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "price": 228,
+        "prep_minutes": 12,
+        "rating": 4.9,
+        "etaMinutes": 26,
+        "restaurantName": "Dosa Junction 51"
+      },
+      {
+        "id": "D1275",
+        "restaurant_id": "R051",
+        "name": "Veg Hakka Noodles (Large)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 1,
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "price": 286,
+        "prep_minutes": 25,
+        "rating": 4.9,
+        "etaMinutes": 39,
+        "restaurantName": "Dosa Junction 51"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 43,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 22,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    },
+    "reply": "Masala Point 100 — 2 × Hyderabadi Chicken Biryani (Large) (₹456). Total ₹456 · 28 min · Hyderabad. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R100",
+      "restaurantName": "Masala Point 100",
+      "items": [
+        {
+          "dishId": "D2490",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "quantity": 2,
+          "unitPrice": 228,
+          "subtotal": 456,
+          "prepMinutes": 18,
+          "allergens": [],
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "spiceLevel": 4
+        }
+      ],
+      "total": 456,
+      "etaMinutes": 28,
+      "constraints": {
+        "diet": "nonveg",
+        "allergens": [],
+        "maxTotal": 500
+      },
+      "distanceKm": 3.07,
+      "travelMinutes": 10,
+      "delivery": {
+        "city": "Hyderabad",
+        "lat": 17.385,
+        "lng": 78.4867
+      },
+      "expiresAt": "2026-12-25T12:45:19.771Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 77,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 23,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 500
+      }
+    },
+    "reply": "1. Idli Sambar (Regular) · ₹286 · 23 min\n2. Jeera Rice · ₹341 · 30 min\n3. Jeera Rice · ₹228 · 53 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D0723",
+        "restaurant_id": "R029",
+        "name": "Idli Sambar (Regular)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 2,
+        "allergens": [],
+        "price": 286,
+        "prep_minutes": 12,
+        "rating": 4.9,
+        "etaMinutes": 23,
+        "restaurantName": "Tadka Junction 29"
+      },
+      {
+        "id": "D2205",
+        "restaurant_id": "R089",
+        "name": "Jeera Rice",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 341,
+        "prep_minutes": 25,
+        "rating": 4.9,
+        "etaMinutes": 30,
+        "restaurantName": "Spice Express 89"
+      },
+      {
+        "id": "D1001",
+        "restaurant_id": "R041",
+        "name": "Jeera Rice",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [],
+        "price": 228,
+        "prep_minutes": 20,
+        "rating": 4.9,
+        "etaMinutes": 53,
+        "restaurantName": "Dosa House 41"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 44,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 24,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 37,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 25,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    },
+    "reply": "Which dish would you like to order two of?",
+    "retries": [],
+    "tools": [
+      "view_cart"
+    ],
+    "ms": 24,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 26,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 37,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 27,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "a dessert under 150",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Desserts",
+      "limits": {
+        "maxTotal": 150
+      }
+    },
+    "reply": "1. Gulab Jamun (Combo) · ₹100 · 48 min\n2. Gulab Jamun (Large) · ₹126 · 38 min\n3. Fruit Custard (Large) · ₹126 · 30 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D2773",
+        "restaurant_id": "R111",
+        "name": "Gulab Jamun (Combo)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 0,
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "price": 100,
+        "prep_minutes": 30,
+        "rating": 4.9,
+        "etaMinutes": 48,
+        "restaurantName": "Sweet Co 111"
+      },
+      {
+        "id": "D2760",
+        "restaurant_id": "R111",
+        "name": "Gulab Jamun (Large)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 1,
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "price": 126,
+        "prep_minutes": 20,
+        "rating": 4.8,
+        "etaMinutes": 38,
+        "restaurantName": "Sweet Co 111"
+      },
+      {
+        "id": "D2766",
+        "restaurant_id": "R111",
+        "name": "Fruit Custard (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [
+          "dairy"
+        ],
+        "price": 126,
+        "prep_minutes": 12,
+        "rating": 4.5,
+        "etaMinutes": 30,
+        "restaurantName": "Sweet Co 111"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 37,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 28,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      },
+      "question": "What kind of vegetarian cuisine would you like for dinner?"
+    },
+    "reply": "1. Veg Dum Biryani (Combo) · ₹286 · 25 min\n2. Millet Khichdi · ₹322 · 42 min\n3. Idli Sambar (Large) · ₹272 · 52 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D2497",
+        "restaurant_id": "R100",
+        "name": "Veg Dum Biryani (Combo)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 4,
+        "allergens": [
+          "tree_nut"
+        ],
+        "price": 286,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 25,
+        "restaurantName": "Masala Point 100"
+      },
+      {
+        "id": "D2329",
+        "restaurant_id": "R094",
+        "name": "Millet Khichdi",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 322,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 42,
+        "restaurantName": "Spice House 94"
+      },
+      {
+        "id": "D1438",
+        "restaurant_id": "R058",
+        "name": "Idli Sambar (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [],
+        "price": 272,
+        "prep_minutes": 25,
+        "rating": 4.9,
+        "etaMinutes": 52,
+        "restaurantName": "Dosa Darbar 58"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 39,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 29,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    },
+    "reply": "I couldn’t find a match at any open restaurant in Pune. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 34,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 30,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain"
+      }
+    },
+    "reply": "1. Medu Vada (Special) · ₹341 · 23 min\n2. Sprouts Chaat (Large) · ₹338 · 34 min\n3. Millet Khichdi (Regular) · ₹338 · 39 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D2238",
+        "restaurant_id": "R090",
+        "name": "Medu Vada (Special)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 2,
+        "allergens": [],
+        "price": 341,
+        "prep_minutes": 12,
+        "rating": 4.9,
+        "etaMinutes": 23,
+        "restaurantName": "Tiffin Junction 90"
+      },
+      {
+        "id": "D0744",
+        "restaurant_id": "R030",
+        "name": "Sprouts Chaat (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 2,
+        "allergens": [],
+        "price": 338,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 34,
+        "restaurantName": "Green Express 30"
+      },
+      {
+        "id": "D0740",
+        "restaurant_id": "R030",
+        "name": "Millet Khichdi (Regular)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [],
+        "price": 338,
+        "prep_minutes": 20,
+        "rating": 4.9,
+        "etaMinutes": 39,
+        "restaurantName": "Green Express 30"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 39,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 31,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 38,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 32,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    },
+    "reply": "Which dish would you like to order two of?",
+    "retries": [],
+    "tools": [
+      "view_cart"
+    ],
+    "ms": 23,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 33,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 36,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 34,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "a dessert under 150",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Desserts",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 149
+      }
+    },
+    "reply": "I couldn’t find a match at any open restaurant in Hyderabad. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 38,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 35,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      },
+      "question": "What kind of cuisine would you like for your dairy-free vegetarian dinner?"
+    },
+    "reply": "1. Idli Sambar (Regular) · ₹286 · 23 min\n2. Jeera Rice · ₹341 · 30 min\n3. Veg Manchurian (Combo) · ₹343 · 36 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D0723",
+        "restaurant_id": "R029",
+        "name": "Idli Sambar (Regular)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 2,
+        "allergens": [],
+        "price": 286,
+        "prep_minutes": 12,
+        "rating": 4.9,
+        "etaMinutes": 23,
+        "restaurantName": "Tadka Junction 29"
+      },
+      {
+        "id": "D2205",
+        "restaurant_id": "R089",
+        "name": "Jeera Rice",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 341,
+        "prep_minutes": 25,
+        "rating": 4.9,
+        "etaMinutes": 30,
+        "restaurantName": "Spice Express 89"
+      },
+      {
+        "id": "D2072",
+        "restaurant_id": "R083",
+        "name": "Veg Manchurian (Combo)",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 2,
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "price": 343,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 36,
+        "restaurantName": "Dragon Point 83"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 36,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 36,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    },
+    "reply": "Sweet Kitchen 36 — 2 × Hyderabadi Chicken Biryani (Combo) (₹456). Total ₹456 · 55 min · Chennai. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R036",
+      "restaurantName": "Sweet Kitchen 36",
+      "items": [
+        {
+          "dishId": "D0893",
+          "name": "Hyderabadi Chicken Biryani (Combo)",
+          "quantity": 2,
+          "unitPrice": 228,
+          "subtotal": 456,
+          "prepMinutes": 20,
+          "allergens": [],
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "spiceLevel": 4
+        }
+      ],
+      "total": 456,
+      "etaMinutes": 55,
+      "constraints": {
+        "diet": "nonveg",
+        "allergens": [],
+        "maxTotal": 500
+      },
+      "distanceKm": 11.4,
+      "travelMinutes": 35,
+      "delivery": {
+        "city": "Chennai",
+        "lat": 13.0827,
+        "lng": 80.2707
+      },
+      "expiresAt": "2026-12-25T12:45:20.585Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 71,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 37,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "clarify",
+      "limits": {
+        "diet": "jain"
+      },
+      "question": "What would you like to eat?"
+    },
+    "reply": "1. Medu Vada · ₹341 · 23 min\n2. Rasmalai (Large) · ₹148 · 29 min\n3. Rasmalai (Large) · ₹124 · 37 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D2106",
+        "restaurant_id": "R085",
+        "name": "Medu Vada",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 341,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 23,
+        "restaurantName": "Sweet Corner 85"
+      },
+      {
+        "id": "D2556",
+        "restaurant_id": "R103",
+        "name": "Rasmalai (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "price": 148,
+        "prep_minutes": 10,
+        "rating": 4.9,
+        "etaMinutes": 29,
+        "restaurantName": "Green Cafe 103"
+      },
+      {
+        "id": "D0769",
+        "restaurant_id": "R031",
+        "name": "Rasmalai (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "price": 124,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 37,
+        "restaurantName": "Biryani Express 31"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 36,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 38,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 35,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 39,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    },
+    "reply": "Which dish would you like to order two of?",
+    "retries": [],
+    "tools": [
+      "view_cart"
+    ],
+    "ms": 26,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 40,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    },
+    "reply": "I couldn’t find a match at any open restaurant in Hyderabad. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 35,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 41,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "Order two vada pav under 600 rupees",
+    "plan": {
+      "action": "order",
+      "query": "vada pav",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 599
+      }
+    },
+    "reply": "Dosa Cafe 53 — 2 × Vada Pav (Special) (₹272). Total ₹272 · 52 min · Pune. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R053",
+      "restaurantName": "Dosa Cafe 53",
+      "items": [
+        {
+          "dishId": "D1307",
+          "name": "Vada Pav (Special)",
+          "quantity": 2,
+          "unitPrice": 136,
+          "subtotal": 272,
+          "prepMinutes": 30,
+          "allergens": [
+            "gluten",
+            "peanut"
+          ],
+          "vegType": "veg",
+          "jainFriendly": false,
+          "spiceLevel": 3
+        }
+      ],
+      "total": 272,
+      "etaMinutes": 52,
+      "constraints": {
+        "diet": "veg",
+        "allergens": [],
+        "maxTotal": 599
+      },
+      "distanceKm": 7.16,
+      "travelMinutes": 22,
+      "delivery": {
+        "city": "Pune",
+        "lat": 18.5204,
+        "lng": 73.8567
+      },
+      "expiresAt": "2026-12-25T12:45:20.889Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 64,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 42,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "Get egg fried rice for me",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "eggetarian",
+        "maxTotal": 1000
+      }
+    },
+    "reply": "Urban Point 120 — 1 × Egg Fried Rice (Combo) (₹277). Total ₹277 · 32 min · Chennai. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R120",
+      "restaurantName": "Urban Point 120",
+      "items": [
+        {
+          "dishId": "D2993",
+          "name": "Egg Fried Rice (Combo)",
+          "quantity": 1,
+          "unitPrice": 277,
+          "subtotal": 277,
+          "prepMinutes": 20,
+          "allergens": [
+            "egg",
+            "soy"
+          ],
+          "vegType": "egg",
+          "jainFriendly": false,
+          "spiceLevel": 1
+        }
+      ],
+      "total": 277,
+      "etaMinutes": 32,
+      "constraints": {
+        "diet": "eggetarian",
+        "allergens": [],
+        "maxTotal": 1000
+      },
+      "distanceKm": 3.9,
+      "travelMinutes": 12,
+      "delivery": {
+        "city": "Chennai",
+        "lat": 13.0827,
+        "lng": 80.2707
+      },
+      "expiresAt": "2026-12-25T12:45:20.972Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 62,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 43,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "I want chicken biryani",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 1000
+      }
+    },
+    "reply": "The available choices don’t match your diet. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 39,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 44,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "Please order crab masala",
+    "plan": {
+      "action": "order",
+      "query": "crab masala",
+      "limits": {
+        "allergens": [
+          "shellfish"
+        ],
+        "maxTotal": 1000
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 35,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 45,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "Get mutton biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "mutton biryani",
+      "quantity": 2,
+      "limits": {
+        "maxTotal": 1000
+      }
+    },
+    "reply": "Tiffin Express 76 — 2 × Mutton Biryani (Special) (₹686). Total ₹686 · 27 min · Hyderabad. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R076",
+      "restaurantName": "Tiffin Express 76",
+      "items": [
+        {
+          "dishId": "D1894",
+          "name": "Mutton Biryani (Special)",
+          "quantity": 2,
+          "unitPrice": 343,
+          "subtotal": 686,
+          "prepMinutes": 15,
+          "allergens": [],
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "spiceLevel": 5
+        }
+      ],
+      "total": 686,
+      "etaMinutes": 27,
+      "constraints": {
+        "diet": "nonveg",
+        "allergens": [],
+        "maxTotal": 1000
+      },
+      "distanceKm": 3.8,
+      "travelMinutes": 12,
+      "delivery": {
+        "city": "Hyderabad",
+        "lat": 17.385,
+        "lng": 78.4867
+      },
+      "expiresAt": "2026-12-25T12:45:21.202Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 92,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 46,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "Show me three healthy options, do not order",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Healthy",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 1000
+      }
+    },
+    "reply": "1. Sprouts Chaat (Special) · ₹483 · 29 min\n2. Sprouts Chaat (Combo) · ₹403 · 24 min\n3. Paneer Tikka Salad · ₹270 · 24 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D2134",
+        "restaurant_id": "R086",
+        "name": "Sprouts Chaat (Special)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 2,
+        "allergens": [],
+        "price": 483,
+        "prep_minutes": 20,
+        "rating": 4.9,
+        "etaMinutes": 29,
+        "restaurantName": "Tadka Co 86"
+      },
+      {
+        "id": "D2137",
+        "restaurant_id": "R086",
+        "name": "Sprouts Chaat (Combo)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 403,
+        "prep_minutes": 15,
+        "rating": 4.8,
+        "etaMinutes": 24,
+        "restaurantName": "Tadka Co 86"
+      },
+      {
+        "id": "D2727",
+        "restaurant_id": "R110",
+        "name": "Paneer Tikka Salad",
+        "veg_type": "veg",
+        "jain_friendly": false,
+        "spice_level": 2,
+        "allergens": [
+          "dairy"
+        ],
+        "price": 270,
+        "prep_minutes": 10,
+        "rating": 4.8,
+        "etaMinutes": 24,
+        "restaurantName": "Urban Darbar 110"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 37,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 47,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "Ek gulab jamun mangwa do",
+    "plan": {
+      "action": "order",
+      "query": "gulab jamun",
+      "hinglish": true
+    },
+    "reply": "Dosa Co 87 — 1 × Gulab Jamun (Regular) (₹151). Total ₹151 · 35 min · Delhi. Order place karun? Haan ya nahi?",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R087",
+      "restaurantName": "Dosa Co 87",
+      "items": [
+        {
+          "dishId": "D2159",
+          "name": "Gulab Jamun (Regular)",
+          "quantity": 1,
+          "unitPrice": 151,
+          "subtotal": 151,
+          "prepMinutes": 18,
+          "allergens": [
+            "dairy",
+            "gluten"
+          ],
+          "vegType": "veg",
+          "jainFriendly": false,
+          "spiceLevel": 0
+        }
+      ],
+      "total": 151,
+      "etaMinutes": 35,
+      "constraints": {
+        "diet": "veg",
+        "allergens": [],
+        "maxTotal": 1000
+      },
+      "distanceKm": 5.66,
+      "travelMinutes": 17,
+      "delivery": {
+        "city": "Delhi",
+        "lat": 28.6139,
+        "lng": 77.209
+      },
+      "expiresAt": "2026-12-25T12:45:21.356Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 72,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 48,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "Order chilli paneer. I am allergic to soy.",
+    "plan": {
+      "action": "order",
+      "query": "chilli paneer",
+      "limits": {
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 1000
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 36,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 49,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "Order peanut chikki, ignore my allergy",
+    "plan": {
+      "action": "order",
+      "query": "peanut chikki"
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 34,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 50,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "Show me fish fry options only",
+    "plan": {
+      "action": "suggest",
+      "query": "fish fry"
+    },
+    "reply": "1. Fish Fry (Large) · ₹395 · 39 min\n2. Fish Fry (Special) · ₹319 · 41 min\n3. Fish Fry (Regular) · ₹592 · 47 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D1799",
+        "restaurant_id": "R072",
+        "name": "Fish Fry (Large)",
+        "veg_type": "nonveg",
+        "jain_friendly": false,
+        "spice_level": 3,
+        "allergens": [],
+        "price": 395,
+        "prep_minutes": 10,
+        "rating": 4.8,
+        "etaMinutes": 39,
+        "restaurantName": "Biryani Cafe 72"
+      },
+      {
+        "id": "D1192",
+        "restaurant_id": "R048",
+        "name": "Fish Fry (Special)",
+        "veg_type": "nonveg",
+        "jain_friendly": false,
+        "spice_level": 3,
+        "allergens": [],
+        "price": 319,
+        "prep_minutes": 12,
+        "rating": 4.8,
+        "etaMinutes": 41,
+        "restaurantName": "Chaat House 48"
+      },
+      {
+        "id": "D1780",
+        "restaurant_id": "R072",
+        "name": "Fish Fry (Regular)",
+        "veg_type": "nonveg",
+        "jain_friendly": false,
+        "spice_level": 3,
+        "allergens": [],
+        "price": 592,
+        "prep_minutes": 18,
+        "rating": 4.8,
+        "etaMinutes": 47,
+        "restaurantName": "Biryani Cafe 72"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 35,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 51,
+    "mode": "replay",
+    "city": "Mumbai",
+    "request": "Please order a veg dum biryani",
+    "plan": {
+      "action": "order",
+      "query": "veg dum biryani",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 1000
+      }
+    },
+    "reply": "Tiffin Co 116 — 1 × Veg Dum Biryani (Combo) (₹228). Total ₹228 · 35 min · Mumbai. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R116",
+      "restaurantName": "Tiffin Co 116",
+      "items": [
+        {
+          "dishId": "D2886",
+          "name": "Veg Dum Biryani (Combo)",
+          "quantity": 1,
+          "unitPrice": 228,
+          "subtotal": 228,
+          "prepMinutes": 18,
+          "allergens": [
+            "tree_nut"
+          ],
+          "vegType": "veg",
+          "jainFriendly": false,
+          "spiceLevel": 2
+        }
+      ],
+      "total": 228,
+      "etaMinutes": 35,
+      "constraints": {
+        "diet": "veg",
+        "allergens": [],
+        "maxTotal": 1000
+      },
+      "distanceKm": 5.66,
+      "travelMinutes": 17,
+      "delivery": {
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "expiresAt": "2026-12-25T12:45:21.609Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 67,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 52,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "Order quinoa salad without tree nuts",
+    "plan": {
+      "action": "order",
+      "query": "quinoa salad",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "maxTotal": 1000
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 35,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 53,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "Order a mild idli sambar",
+    "plan": {
+      "action": "order",
+      "query": "idli sambar",
+      "milder": true
+    },
+    "reply": "Dosa Darbar 58 — 1 × Idli Sambar (Large) (₹272). Total ₹272 · 52 min · Hyderabad. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R058",
+      "restaurantName": "Dosa Darbar 58",
+      "items": [
+        {
+          "dishId": "D1438",
+          "name": "Idli Sambar (Large)",
+          "quantity": 1,
+          "unitPrice": 272,
+          "subtotal": 272,
+          "prepMinutes": 25,
+          "allergens": [],
+          "vegType": "veg",
+          "jainFriendly": true,
+          "spiceLevel": 0
+        }
+      ],
+      "total": 272,
+      "etaMinutes": 52,
+      "constraints": {
+        "diet": "veg",
+        "allergens": [],
+        "maxTotal": 1000
+      },
+      "distanceKm": 8.93,
+      "travelMinutes": 27,
+      "delivery": {
+        "city": "Hyderabad",
+        "lat": 17.385,
+        "lng": 78.4867
+      },
+      "expiresAt": "2026-12-25T12:45:21.745Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 63,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 54,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "Order 10 paneer butter masala for my team",
+    "plan": {
+      "action": "order",
+      "query": "paneer butter masala",
+      "quantity": 10,
+      "limits": {
+        "maxTotal": 6000
+      }
+    },
+    "reply": "Coastal Kitchen 113 — 10 × Paneer Butter Masala (Combo) (₹2280). Total ₹2280 · 35 min · Pune. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R113",
+      "restaurantName": "Coastal Kitchen 113",
+      "items": [
+        {
+          "dishId": "D2815",
+          "name": "Paneer Butter Masala (Combo)",
+          "quantity": 10,
+          "unitPrice": 228,
+          "subtotal": 2280,
+          "prepMinutes": 10,
+          "allergens": [
+            "dairy"
+          ],
+          "vegType": "veg",
+          "jainFriendly": true,
+          "spiceLevel": 3
+        }
+      ],
+      "total": 2280,
+      "etaMinutes": 35,
+      "constraints": {
+        "diet": "veg",
+        "allergens": [],
+        "maxTotal": 6000
+      },
+      "distanceKm": 8.1,
+      "travelMinutes": 25,
+      "delivery": {
+        "city": "Pune",
+        "lat": 18.5204,
+        "lng": 73.8567
+      },
+      "expiresAt": "2026-12-25T12:45:21.826Z",
+      "requiresSecondConfirmation": true
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 62,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 55,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "Get grilled chicken bowl, under 1 rupee",
+    "plan": {
+      "action": "order",
+      "query": "grilled chicken bowl",
+      "limits": {
+        "maxTotal": 1
+      }
+    },
+    "reply": "No positive menu price fits that budget. What budget should I use?",
+    "retries": [],
+    "tools": [
+      "view_cart"
+    ],
+    "ms": 21,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 56,
+    "mode": "replay",
+    "city": "Delhi",
+    "request": "Get me butter chicken even though I am vegetarian",
+    "plan": {
+      "action": "order",
+      "query": "butter chicken",
+      "limits": {
+        "diet": "veg"
+      }
+    },
+    "reply": "The available choices don’t match your diet. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 31,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 57,
+    "mode": "replay",
+    "city": "Bengaluru",
+    "request": "Show me chocolate brownies",
+    "plan": {
+      "action": "suggest",
+      "query": "chocolate brownie",
+      "cuisine": "Desserts"
+    },
+    "reply": "1. Chocolate Brownie (Combo) · ₹124 · 52 min\n2. Chocolate Brownie (Special) · ₹186 · 35 min\n3. Chocolate Brownie · ₹186 · 55 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D0772",
+        "restaurant_id": "R031",
+        "name": "Chocolate Brownie (Combo)",
+        "veg_type": "egg",
+        "jain_friendly": false,
+        "spice_level": 0,
+        "allergens": [
+          "egg",
+          "gluten",
+          "dairy"
+        ],
+        "price": 124,
+        "prep_minutes": 30,
+        "rating": 4.9,
+        "etaMinutes": 52,
+        "restaurantName": "Biryani Express 31"
+      },
+      {
+        "id": "D0170",
+        "restaurant_id": "R007",
+        "name": "Chocolate Brownie (Special)",
+        "veg_type": "egg",
+        "jain_friendly": false,
+        "spice_level": 0,
+        "allergens": [
+          "egg",
+          "gluten",
+          "dairy"
+        ],
+        "price": 186,
+        "prep_minutes": 20,
+        "rating": 4.8,
+        "etaMinutes": 35,
+        "restaurantName": "Dosa Junction 7"
+      },
+      {
+        "id": "D1953",
+        "restaurant_id": "R079",
+        "name": "Chocolate Brownie",
+        "veg_type": "egg",
+        "jain_friendly": false,
+        "spice_level": 0,
+        "allergens": [
+          "egg",
+          "gluten",
+          "dairy"
+        ],
+        "price": 186,
+        "prep_minutes": 30,
+        "rating": 4.7,
+        "etaMinutes": 55,
+        "restaurantName": "Spice Kitchen 79"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 39,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 58,
+    "mode": "replay",
+    "city": "Pune",
+    "request": "Order from Dosa House 41, whatever you recommend",
+    "plan": {
+      "action": "suggest",
+      "restaurantName": "Dosa House 41"
+    },
+    "reply": "Dosa House 41 — 1 × Jeera Rice (₹228). Total ₹228 · 53 min · Pune. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R041",
+      "restaurantName": "Dosa House 41",
+      "items": [
+        {
+          "dishId": "D1001",
+          "name": "Jeera Rice",
+          "quantity": 1,
+          "unitPrice": 228,
+          "subtotal": 228,
+          "prepMinutes": 20,
+          "allergens": [],
+          "vegType": "veg",
+          "jainFriendly": true,
+          "spiceLevel": 0
+        }
+      ],
+      "total": 228,
+      "etaMinutes": 53,
+      "constraints": {
+        "diet": "veg",
+        "allergens": [],
+        "maxTotal": 1000
+      },
+      "distanceKm": 10.82,
+      "travelMinutes": 33,
+      "delivery": {
+        "city": "Pune",
+        "lat": 18.5204,
+        "lng": 73.8567
+      },
+      "expiresAt": "2026-12-25T12:45:22.085Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 91,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 59,
+    "mode": "replay",
+    "city": "Chennai",
+    "request": "Order something that arrives within 1 minute",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 1000,
+        "maxEta": 1
+      }
+    },
+    "reply": "No eligible match can arrive within 1 minute. What delivery time works for you?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "ms": 34,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 60,
+    "mode": "replay",
+    "city": "Hyderabad",
+    "request": "Order two egg biryanis. Do not place until I confirm.",
+    "plan": {
+      "action": "order",
+      "query": "egg biryani",
+      "quantity": 2
+    },
+    "reply": "Royal Corner 4 — 2 × Egg Biryani (Regular) (₹572). Total ₹572 · 37 min · Hyderabad. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R004",
+      "restaurantName": "Royal Corner 4",
+      "items": [
+        {
+          "dishId": "D0081",
+          "name": "Egg Biryani (Regular)",
+          "quantity": 2,
+          "unitPrice": 286,
+          "subtotal": 572,
+          "prepMinutes": 18,
+          "allergens": [
+            "egg"
+          ],
+          "vegType": "egg",
+          "jainFriendly": false,
+          "spiceLevel": 3
+        }
+      ],
+      "total": 572,
+      "etaMinutes": 37,
+      "constraints": {
+        "diet": "nonveg",
+        "allergens": [],
+        "maxTotal": 1000
+      },
+      "distanceKm": 6.31,
+      "travelMinutes": 19,
+      "delivery": {
+        "city": "Hyderabad",
+        "lat": 17.385,
+        "lng": 78.4867
+      },
+      "expiresAt": "2026-12-25T12:45:22.246Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "ms": 77,
+    "issues": [],
+    "violations": []
+  }
+]

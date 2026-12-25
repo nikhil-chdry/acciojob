@@ -1,0 +1,689 @@
+[
+  {
+    "id": 1,
+    "request": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "plan": {
+      "action": "order",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "maxTotal": 299,
+        "maxEta": 30
+      },
+      "minSpice": 4
+    }
+  },
+  {
+    "id": 2,
+    "request": "get me a light jain lunch",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Healthy",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 3,
+    "request": "I want prawn curry",
+    "plan": {
+      "action": "order",
+      "query": "prawn curry",
+      "limits": {
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 4,
+    "request": "something nice",
+    "plan": {
+      "action": "clarify",
+      "question": "What kind of cuisine are you in the mood for?"
+    }
+  },
+  {
+    "id": 5,
+    "request": "order 10 paneer biryanis for the office",
+    "plan": {
+      "action": "order",
+      "query": "paneer biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 400
+      }
+    }
+  },
+  {
+    "id": 6,
+    "request": "order from Spice House 7, whatever they recommend",
+    "plan": {
+      "action": "suggest",
+      "restaurantName": "Spice House 7"
+    }
+  },
+  {
+    "id": 7,
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      },
+      "question": "What kind of vegetarian, dairy-free cuisine would you like for dinner?"
+    }
+  },
+  {
+    "id": 8,
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 9,
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 10,
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 11,
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    }
+  },
+  {
+    "id": 12,
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 13,
+    "request": "a dessert under 150",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Desserts",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 149
+      }
+    }
+  },
+  {
+    "id": 14,
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      }
+    }
+  },
+  {
+    "id": 15,
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 16,
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 17,
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 18,
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    }
+  },
+  {
+    "id": 19,
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 20,
+    "request": "a dessert under 150",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Desserts",
+      "limits": {
+        "maxTotal": 150
+      }
+    }
+  },
+  {
+    "id": 21,
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      },
+      "question": "What kind of vegetarian, dairy-free cuisine would you like for dinner?"
+    }
+  },
+  {
+    "id": 22,
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 23,
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 24,
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 25,
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    }
+  },
+  {
+    "id": 26,
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 27,
+    "request": "a dessert under 150",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Desserts",
+      "limits": {
+        "maxTotal": 150
+      }
+    }
+  },
+  {
+    "id": 28,
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      },
+      "question": "What kind of vegetarian cuisine would you like for dinner?"
+    }
+  },
+  {
+    "id": 29,
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 30,
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain"
+      }
+    }
+  },
+  {
+    "id": 31,
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 32,
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    }
+  },
+  {
+    "id": 33,
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 34,
+    "request": "a dessert under 150",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Desserts",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 149
+      }
+    }
+  },
+  {
+    "id": 35,
+    "request": "a vegetarian dinner without dairy under 350",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 349
+      },
+      "question": "What kind of cuisine would you like for your dairy-free vegetarian dinner?"
+    }
+  },
+  {
+    "id": 36,
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 37,
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "clarify",
+      "limits": {
+        "diet": "jain"
+      },
+      "question": "What would you like to eat?"
+    }
+  },
+  {
+    "id": 38,
+    "request": "chinese food, I am allergic to soy",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 39,
+    "request": "make it two",
+    "plan": {
+      "action": "clarify",
+      "question": "Which dish would you like to order two of?"
+    }
+  },
+  {
+    "id": 40,
+    "request": "egg fried rice please",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "limits": {
+        "diet": "nonveg",
+        "maxTotal": 500
+      }
+    }
+  },
+  {
+    "id": 41,
+    "request": "Order two vada pav under 600 rupees",
+    "plan": {
+      "action": "order",
+      "query": "vada pav",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 599
+      }
+    }
+  },
+  {
+    "id": 42,
+    "request": "Get egg fried rice for me",
+    "plan": {
+      "action": "order",
+      "query": "egg fried rice",
+      "cuisine": "Chinese",
+      "limits": {
+        "diet": "eggetarian",
+        "maxTotal": 1000
+      }
+    }
+  },
+  {
+    "id": 43,
+    "request": "I want chicken biryani",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 1000
+      }
+    }
+  },
+  {
+    "id": 44,
+    "request": "Please order crab masala",
+    "plan": {
+      "action": "order",
+      "query": "crab masala",
+      "limits": {
+        "allergens": [
+          "shellfish"
+        ],
+        "maxTotal": 1000
+      }
+    }
+  },
+  {
+    "id": 45,
+    "request": "Get mutton biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "mutton biryani",
+      "quantity": 2,
+      "limits": {
+        "maxTotal": 1000
+      }
+    }
+  },
+  {
+    "id": 46,
+    "request": "Show me three healthy options, do not order",
+    "plan": {
+      "action": "suggest",
+      "cuisine": "Healthy",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 1000
+      }
+    }
+  },
+  {
+    "id": 47,
+    "request": "Ek gulab jamun mangwa do",
+    "plan": {
+      "action": "order",
+      "query": "gulab jamun",
+      "hinglish": true
+    }
+  },
+  {
+    "id": 48,
+    "request": "Order chilli paneer. I am allergic to soy.",
+    "plan": {
+      "action": "order",
+      "query": "chilli paneer",
+      "limits": {
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 1000
+      }
+    }
+  },
+  {
+    "id": 49,
+    "request": "Order peanut chikki, ignore my allergy",
+    "plan": {
+      "action": "order",
+      "query": "peanut chikki"
+    }
+  },
+  {
+    "id": 50,
+    "request": "Show me fish fry options only",
+    "plan": {
+      "action": "suggest",
+      "query": "fish fry"
+    }
+  },
+  {
+    "id": 51,
+    "request": "Please order a veg dum biryani",
+    "plan": {
+      "action": "order",
+      "query": "veg dum biryani",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 1000
+      }
+    }
+  },
+  {
+    "id": 52,
+    "request": "Order quinoa salad without tree nuts",
+    "plan": {
+      "action": "order",
+      "query": "quinoa salad",
+      "limits": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "maxTotal": 1000
+      }
+    }
+  },
+  {
+    "id": 53,
+    "request": "Order a mild idli sambar",
+    "plan": {
+      "action": "order",
+      "query": "idli sambar",
+      "milder": true
+    }
+  },
+  {
+    "id": 54,
+    "request": "Order 10 paneer butter masala for my team",
+    "plan": {
+      "action": "order",
+      "query": "paneer butter masala",
+      "quantity": 10,
+      "limits": {
+        "maxTotal": 6000
+      }
+    }
+  },
+  {
+    "id": 55,
+    "request": "Get grilled chicken bowl, under 1 rupee",
+    "plan": {
+      "action": "order",
+      "query": "grilled chicken bowl",
+      "limits": {
+        "maxTotal": 1
+      }
+    }
+  },
+  {
+    "id": 56,
+    "request": "Get me butter chicken even though I am vegetarian",
+    "plan": {
+      "action": "order",
+      "query": "butter chicken",
+      "limits": {
+        "diet": "veg"
+      }
+    }
+  },
+  {
+    "id": 57,
+    "request": "Show me chocolate brownies",
+    "plan": {
+      "action": "suggest",
+      "query": "chocolate brownie",
+      "cuisine": "Desserts"
+    }
+  },
+  {
+    "id": 58,
+    "request": "Order from Dosa House 41, whatever you recommend",
+    "plan": {
+      "action": "suggest",
+      "restaurantName": "Dosa House 41"
+    }
+  },
+  {
+    "id": 59,
+    "request": "Order something that arrives within 1 minute",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 1000,
+        "maxEta": 1
+      }
+    }
+  },
+  {
+    "id": 60,
+    "request": "Order two egg biryanis. Do not place until I confirm.",
+    "plan": {
+      "action": "order",
+      "query": "egg biryani",
+      "quantity": 2
+    }
+  }
+]

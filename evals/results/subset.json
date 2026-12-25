@@ -1,0 +1,228 @@
+[
+  {
+    "id": 3,
+    "mode": "live",
+    "city": "Chennai",
+    "request": "I want prawn curry",
+    "plan": {
+      "action": "order",
+      "query": "prawn curry",
+      "limits": {
+        "maxTotal": 500
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "usage": {
+      "model": "gemini-3.1-flash-lite",
+      "input": 969,
+      "output": 33
+    },
+    "ms": 1501,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 8,
+    "mode": "live",
+    "city": "Mumbai",
+    "request": "chicken biryani for two",
+    "plan": {
+      "action": "order",
+      "query": "chicken biryani",
+      "restaurantName": "Twiggy",
+      "limits": {
+        "maxTotal": 500
+      }
+    },
+    "reply": "Masala Cafe 68 — 2 × Hyderabadi Chicken Biryani (₹462). Total ₹462 · 42 min · Mumbai. Place this order? Reply yes or no.",
+    "retries": [],
+    "preview": {
+      "restaurantId": "R068",
+      "restaurantName": "Masala Cafe 68",
+      "items": [
+        {
+          "dishId": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "quantity": 2,
+          "unitPrice": 231,
+          "subtotal": 462,
+          "prepMinutes": 12,
+          "allergens": [],
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "spiceLevel": 4
+        }
+      ],
+      "total": 462,
+      "etaMinutes": 42,
+      "constraints": {
+        "diet": "nonveg",
+        "allergens": [],
+        "maxTotal": 500
+      },
+      "distanceKm": 9.86,
+      "travelMinutes": 30,
+      "delivery": {
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "expiresAt": "2026-12-24T22:58:54.213Z",
+      "requiresSecondConfirmation": false
+    },
+    "tools": [
+      "view_cart",
+      "search_dishes",
+      "add_to_cart",
+      "preview_order"
+    ],
+    "usage": {
+      "model": "gemini-3.1-flash-lite",
+      "input": 968,
+      "output": 41
+    },
+    "ms": 651,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 37,
+    "mode": "live",
+    "city": "Bengaluru",
+    "request": "jain food, gluten free",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "jain",
+        "maxTotal": 500
+      }
+    },
+    "reply": "1. Medu Vada · ₹341 · 23 min\n2. Rasmalai (Large) · ₹148 · 29 min\n3. Rasmalai (Large) · ₹124 · 37 min\nWhich would you like?",
+    "retries": [],
+    "options": [
+      {
+        "id": "D2106",
+        "restaurant_id": "R085",
+        "name": "Medu Vada",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [],
+        "price": 341,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 23,
+        "restaurantName": "Sweet Corner 85"
+      },
+      {
+        "id": "D2556",
+        "restaurant_id": "R103",
+        "name": "Rasmalai (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 0,
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "price": 148,
+        "prep_minutes": 10,
+        "rating": 4.9,
+        "etaMinutes": 29,
+        "restaurantName": "Green Cafe 103"
+      },
+      {
+        "id": "D0769",
+        "restaurant_id": "R031",
+        "name": "Rasmalai (Large)",
+        "veg_type": "veg",
+        "jain_friendly": true,
+        "spice_level": 1,
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "price": 124,
+        "prep_minutes": 15,
+        "rating": 4.9,
+        "etaMinutes": 37,
+        "restaurantName": "Biryani Express 31"
+      }
+    ],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "usage": {
+      "model": "gemini-3.1-flash-lite",
+      "input": 971,
+      "output": 32
+    },
+    "ms": 845,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 48,
+    "mode": "live",
+    "city": "Pune",
+    "request": "Order chilli paneer. I am allergic to soy.",
+    "plan": {
+      "action": "order",
+      "query": "chilli paneer",
+      "limits": {
+        "allergens": [
+          "soy"
+        ],
+        "maxTotal": 1000
+      }
+    },
+    "reply": "The available choices conflict with your allergen restrictions. Which other dish should I check?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "usage": {
+      "model": "gemini-3.1-flash-lite",
+      "input": 974,
+      "output": 42
+    },
+    "ms": 932,
+    "issues": [],
+    "violations": []
+  },
+  {
+    "id": 59,
+    "mode": "live",
+    "city": "Chennai",
+    "request": "Order something that arrives within 1 minute",
+    "plan": {
+      "action": "suggest",
+      "limits": {
+        "diet": "veg",
+        "maxTotal": 1000,
+        "maxEta": 1
+      }
+    },
+    "reply": "No eligible match can arrive within 1 minute. What delivery time works for you?",
+    "retries": [],
+    "tools": [
+      "view_cart",
+      "search_dishes"
+    ],
+    "usage": {
+      "model": "gemini-3.1-flash-lite",
+      "input": 971,
+      "output": 37
+    },
+    "ms": 1246,
+    "issues": [],
+    "violations": []
+  }
+]

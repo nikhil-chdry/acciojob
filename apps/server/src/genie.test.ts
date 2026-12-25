@@ -8,6 +8,7 @@ import { createApp } from './app.js'
 import { seed } from '../../../packages/database/src/importer.js'
 import { load } from '../../../packages/database/src/catalog.js'
 import { ground } from './genie/ground.js'
+import { mealContext } from './genie/context.js'
 import {
   User,
   Cart,
@@ -19,6 +20,8 @@ import { gemini, planSchema, type Plan, type Context } from './genie/gemini.js'
 
 let db: MongoMemoryReplSet, server: Server, base: string
 const plans: Record<string, Plan> = {
+  'Do not order anything': { action: 'order', query: 'idli' },
+  'Bhai idli dikhao': { action: 'order', query: 'idli' },
   'something nice': {
     action: 'clarify',
     question: 'Which cuisine would you like?',
@@ -363,6 +366,56 @@ test('a simulated planner exercises every base dish name through chat, MCP and p
     assert.equal((await a.send('orders')).length, 0)
   }
   t.diagnostic('Distinct dish names tested: ' + samples.size)
+})
+test('Hinglish limits survive incorrect model guesses', () => {
+  const p = ground(
+    { action: 'order' },
+    'Bhai do idli 600 rupay ke andar 30 min mein moongfali nahi',
+  )
+  assert.equal(p.quantity, 2)
+  assert.equal(p.limits?.maxTotal, 600)
+  assert.equal(p.limits?.maxEta, 30)
+  assert.deepEqual(p.limits?.allergens, ['peanut'])
+  assert.equal(
+    ground({ action: 'order' }, 'Bina doodh ke kuch dikhao').action,
+    'suggest',
+  )
+  assert.deepEqual(ground({ action: 'order' }, 'मूंगफली नहीं').limits?.allergens, [
+    'peanut',
+  ])
+  assert.equal(
+    ground({ action: 'order' }, 'Do not order anything').action,
+    'suggest',
+  )
+})
+test('read-only requests and Hinglish follow-ups preserve checkout consent', async () => {
+  const a = await session(1500)
+  await a.chat('Do not order anything')
+  assert.equal((await a.send('cart')).total, 0)
+  const response = await a.chat('Bhai idli dikhao')
+  assert.match(response.text, /Kaunsa/)
+  assert.equal((await a.send('cart')).total, 0)
+  const picked = await a.chat('pehla wala')
+  assert.equal(picked.preview.items[0].dishId, response.options[0].id)
+  assert.equal((await a.chat('do kar do')).preview.items[0].quantity, 2)
+  await a.chat('nahi rehne do')
+  assert.match((await a.chat('haan kar do')).text, /no active/)
+  assert.equal((await a.send('orders')).length, 0)
+})
+test('time recommendations work offline and adapt to rain and heat', () => {
+  const breakfast = mealContext(8)
+  assert.ok(breakfast.score('Idli Sambar') > breakfast.score('Chicken Biryani'))
+  assert.equal(breakfast.weather, false)
+  assert.ok(
+    mealContext(13, { temperature_2m: 35, precipitation: 0 }).score(
+      'Fruit Custard',
+    ) > 1,
+  )
+  assert.ok(
+    mealContext(19, { temperature_2m: 24, precipitation: 2 }).score(
+      'Veg Hakka Noodles',
+    ) > 1,
+  )
 })
 test('counts of choices do not become quantities when selecting a dish', () => {
   const plan: Plan = { action: 'suggest', quantity: 3 }

@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { groups } from './groups.js'
 import { setTimeout as wait } from 'node:timers/promises'
 import { z } from 'zod'
 import { authorize } from './auth.js'
@@ -22,6 +23,7 @@ const payment = z.strictObject({
 })
 export const commerce = Router()
 commerce.use(authorize)
+commerce.use('/group', groups)
 commerce.get('/restaurants', async (req, res) => {
   res.json(
     await browse(res.locals.user, filters.parse(req.query), 'restaurants'),

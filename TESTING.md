@@ -9,13 +9,19 @@ All 17 checks in `npm run test:deployed` passed against the hosted service runni
 | Run | Passed | What it measures |
 | --- | ---: | --- |
 | TypeScript build | Yes | Server, database and eval code |
-| Automated tests | 45/45 | Catalogue, auth, commerce, MCP and Genie, including option counts versus portions |
+| Automated tests | 50/50 | Catalogue, auth, commerce, MCP, Genie, group orders, Hinglish and context ranking |
 | MCP with Inspector enabled | 13/13 | Repeats MCP tests and adds the official CLI |
 | [Full live run](evals/results/live.json) | 59/60 | Gemini 3.1 Flash Lite, before the final fixes |
 | [Targeted live rerun](evals/results/subset.json) | 5/5 | Cases 3, 8, 37, 48 and 59 after fixes |
 | [Recorded plans](evals/results/replay.json) | 60/60 | Updated code with frozen model decisions |
 
 The full live run passed 39 of 40 supplied cases and 20 of 20 additional cases. The supplied cases repeat 13 prompts across different profiles. Added requests include egg fried rice, crab masala, quinoa salad, gulab jamun in Hinglish, high-value paneer, allergy conflicts, impossible deadlines and requests for suggestions only. No measured constraint violations occurred in these three eval runs.
+
+## Bonus feature verification
+
+The Chrome test uses separate browser contexts for host and friend. It checks preference editing, guest addition, host refresh, withdrawal of stale checkout controls, revocation, quantity controls and simulated placement and cancellation. Speech recognition and synthesis are stubbed so the test does not record the microphone or play audio. Verify actual device speech support manually. A live Gemini run returned three distinct desserts and the contextual request showed dinner picks with Bengaluru weather. Weather availability varies.
+
+The API tests cover revoked, replaced and expired shares, simultaneous contributions against a tight host budget, guest and host restrictions, and rejection of an old approval after a guest contribution. Hinglish tests include an English negative instruction so “do” cannot silently become two portions.
 
 ## Findings
 

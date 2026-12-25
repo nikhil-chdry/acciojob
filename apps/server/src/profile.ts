@@ -5,7 +5,7 @@ import {
   allergens,
 } from '../../../packages/database/src/catalog.js'
 
-const centers = {
+export const centers = {
   Bengaluru: [12.9716, 77.5946],
   Chennai: [13.0827, 80.2707],
   Delhi: [28.6139, 77.209],

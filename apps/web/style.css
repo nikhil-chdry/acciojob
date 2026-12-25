@@ -1,3 +1,67 @@
+.voice-note {
+  font-size: 12px;
+}
+#now {
+  color: #af410d;
+  margin-top: 20px;
+  font-size: 14px;
+}
+#now svg {
+  width: 15px;
+}
+#speak {
+  color: var(--grey);
+}
+#speak[aria-pressed='true'] {
+  color: #bb4207;
+  background: #ffecdc;
+}
+.weather {
+  display: block;
+  color: #805336;
+  font-size: 12px;
+  margin-top: 6px;
+}
+#dismiss {
+  margin-left: auto;
+  font-size: 23px;
+}
+#group {
+  max-height: 85dvh;
+}
+#invite .item {
+  font-size: 14px;
+}
+#invite .item div {
+  color: var(--grey);
+  font-size: 13px;
+  margin-top: 5px;
+}
+#invite .item button,
+#sharing button {
+  color: #ad420e;
+  background: #fff2e7;
+}
+#sharing {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding-top: 8px;
+}
+#sharing button {
+  font-size: 13px;
+  margin: 3px;
+}
+#sharing small {
+  margin-top: 0;
+}
+@media (max-width: 550px) {
+  #now {
+    margin-top: 8px;
+  }
+  #composer button:not(#send) {
+    padding: 4px;
+  }
+}
 [hidden] {
   display: none !important;
 }

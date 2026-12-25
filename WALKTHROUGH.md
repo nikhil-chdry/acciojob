@@ -18,6 +18,12 @@ Open the health link and wait for `{"ok":true}`. Start in a fresh private browse
 | 3:00 | Show the [external MCP setup](README.md#connect-to-twiggy-mcp) and run `npm run test:deployed` from a checkout with dependencies installed. | The SDK uses the hosted endpoint and fresh test identities. The acceptance script checks refusals and stops short of submitting a valid confirmation. |
 | 3:40 | Show the [test report](TESTING.md). | Explain the failed Jain case and distinguish live model calls from recorded-plan replay. |
 
+## Optional bonus demo
+
+1. Choose **Picks for right now** to see the meal period and, if available, temperature. Expand the MCP trace.
+2. Turn on the speaker. Dictate “Bhai idli dikhao”, check the transcript and press Send. Try “pehla wala” and “do kar do”. Increase the budget first if two portions cost more than ₹500.
+3. Start a group order with room in the budget. Open the copied link in a separate browser or private session. Edit the friend's preferences and add an item. On the host screen, show the new total and request a fresh preview. Stop sharing and refresh the guest page to demonstrate revocation. Keep the link off recordings.
+
 ## Questions to expect
 
 **Why keep confirmation in code?**

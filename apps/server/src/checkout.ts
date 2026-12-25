@@ -35,7 +35,7 @@ function atomic<T>(userId: string, run: (u: Account) => Promise<T>) {
     const user = await User.findByIdAndUpdate(
       userId,
       { $inc: { commerceRevision: 1 } },
-      { new: true, timestamps: false },
+      { returnDocument: 'after', timestamps: false },
     ).orFail()
     return run(user)
   })
@@ -110,13 +110,40 @@ type Edit =
       constraints?: Constraints
     }
   | { action: 'clear' }
-export function editCart(userId: string, edit: Edit) {
+export function editCart(
+  userId: string,
+  edit: Edit,
+  invite?: { digest: string; guestId: string },
+) {
   return atomic(userId, async (user) => {
     if (edit.action === 'clear') {
       await Cart.deleteOne({ userId })
       return empty
     }
     let cart = await Cart.findOne({ userId })
+    if (invite) {
+      // Validate again under the same transaction as the write. A revoked or
+      // checked-out link must never recreate the host's cart.
+      if (
+        edit.action !== 'add' ||
+        !cart ||
+        !(await Cart.exists({
+          _id: cart.id,
+          shareHash: invite.digest,
+          shareUntil: { $gt: new Date() },
+        }))
+      )
+        throw new CommerceError(410, 'LINK_EXPIRED')
+      const guest = await User.findById(invite.guestId).orFail()
+      const dish = await Dish.findOne({
+        id: edit.dishId,
+        restaurant_id: cart.restaurantId,
+      }).lean()
+      if (!dish) throw new CommerceError(409, 'DISH_UNAVAILABLE')
+      const problem = conflict(policy(guest), dish)
+      if (problem) error(problem)
+      if (dish.price * edit.quantity > guest.budget) error('BUDGET_EXCEEDED')
+    }
     if (edit.action === 'add') {
       const dish = await Dish.findOne({ id: edit.dishId }).lean()
       if (!dish) throw new CommerceError(404, 'DISH_NOT_FOUND')

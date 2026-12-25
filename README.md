@@ -18,6 +18,13 @@ curl -sS https://twiggy-genie-attv.onrender.com/api/eval/token \
 
 Use the returned token privately. Each request creates a new evaluation profile. To run the public acceptance checks with disposable profiles, use `npm run test:deployed` after installing dependencies. This uses the live service and Gemini quota. The tests clear their carts and revoke their sessions. Profile records remain in Atlas.
 
+## Bonus features
+
+- **Voice.** Tap the microphone, review the transcript and press Send. Toggle the speaker to read future replies aloud. Select English (India) or Hindi (India) under Edit. Voice controls depend on browser support, device voices and microphone permission. Speech may be processed by the browser's speech service. Order previews are spoken without the saved address.
+- **Hinglish.** Try “Bhai idli dikhao”, “pehla wala”, “do kar do” and “nahi rehne do”. Use “moongfali nahi” to exclude peanuts. Only a standalone confirmation after a valid preview can place an order.
+- **Group orders.** Add an item and choose Start group order. Share the copied link privately. A friend can edit their own diet and allergens before adding one eligible item at a time. The host cart refreshes every five seconds while visible. Review the updated cart before confirming. Anyone with the link can contribute until the host stops sharing, replaces the link, clears the cart, checks out or 30 minutes pass. Each friend's filters apply to their additions. Check individual allergens before sharing food.
+- **Contextual picks.** Choose Picks for right now or type “abhi kya khaun?”. Eligible menu items are ranked by Indian meal times, with warm dishes favoured in rain and cooler choices at 32°C or above. [Open-Meteo](https://open-meteo.com/) provides city-level weather. If the request fails, only time is used. This demo uses its [non-commercial API](https://open-meteo.com/en/terms). Review licensing before commercial use.
+
 ## Local setup
 
 Use Node 22 and run `npm ci` at the repository root. Copy .env.example to .env only if no local configuration exists. Set the Gemini key and Atlas URI there. For a local run with disposable storage, use `npm run demo`.
@@ -34,7 +41,7 @@ Open [Twiggy Genie](http://127.0.0.1:4000/) after starting the server from the r
 
 ## Verification
 
-Run `npm test` for the 45 automated tests and `npm run eval:replay` for 60 saved Gemini plans. Use `npm run eval` with a configured Gemini key for a fresh live run.
+Run `npm test` for the 50 automated tests and `npm run eval:replay` for 60 saved Gemini plans. Use `npm run eval` with a configured Gemini key for a fresh live run.
 
 The full Gemini run passed 59/60 first turns with zero detected constraint violations. It averaged 2.33 tool calls and 2.92 seconds per turn including retries. Gemini reported 58,242 input and 2,261 output tokens. At the [standard paid Gemini 3.1 Flash-Lite rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite) of $0.25 per million text input tokens and $1.50 per million output tokens, the estimated cost was **$0.017952** for reported usage. Actual billing depends on the account tier and any unreported usage. After fixing the missed Jain request, all five targeted live retests and all 60 offline plan replays passed. See [test coverage, scoring and reproduction](TESTING.md).
 

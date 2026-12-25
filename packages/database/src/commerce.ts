@@ -93,6 +93,8 @@ export const Cart = model(
     {
       userId: { ...owner, unique: true },
       restaurantId: text,
+      shareHash: { type: String, unique: true, sparse: true, select: false },
+      shareUntil: Date,
       constraints: limits,
       items: [new Schema(item, { _id: false })],
     },

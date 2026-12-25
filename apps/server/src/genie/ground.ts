@@ -26,8 +26,45 @@ const exclusions = [
 
 // A planner may infer a filter but cannot relax a limit explicitly written by the user.
 export function ground(raw: Plan, message: string): Plan {
-  const text = message.toLowerCase().replace(/(\d),(\d{3})\b/g, '$1$2')
+  const original = message.toLowerCase()
+  const text = original
+    .replace(/(\d),(\d{3})\b/g, '$1$2')
+    .replace(/मूंगफली|मूँगफली|moongphali|mungfali|moongfali|singdana/g, ' peanut ')
+    .replace(/दूध|doodh|dudh/g, ' milk ')
+    .replace(/अंडा|अंडे|\band[ae]\b/g, ' egg ')
+    .replace(/शाकाहारी|shakahari/g, ' vegetarian ')
+    .replace(/जैन/g, ' jain ')
+    .replace(/नहीं|मत डालना|mat (?:dalna|daalna|dena)|nahin/g, ' nahi ')
+    .replace(/के बिना|ke bina|se allergy/g, ' allergy ')
+    .replace(/बिना|\bbina\b/g, ' without ')
+    .replace(
+      /(\d+)\s*(?:min(?:ute)?s?|मिनट)\s*(?:me|mein|में)(?!\w)/g,
+      'in $1 minutes',
+    )
+    .replace(
+      /(?:₹\s*)?(\d+)\s*(?:rupay|rupees|rs|रुपये)?\s*(ke andar|se kam|tak|तक|से कम|के अंदर)/g,
+      (_, n, limit) =>
+        (['se kam', 'से कम'].includes(limit) ? 'under ' : 'within ') + n,
+    )
+    .replace(/\s+/g, ' ')
+    .trim()
   const p = { ...raw }
+  if (
+    /\b(bhai|chahiye|dikhao|mangwa|nahi|bina|khaun|teekha|kam teekha|kar do|ke andar)\b|[\u0900-\u097f]/i.test(
+      original,
+    )
+  )
+    p.hinglish = true
+  if (p.action === 'order' || p.action === 'suggest') {
+    if (/\b(kam teekha|kam tikha|zyada teekha nahi)\b/.test(original)) {
+      p.maxSpice = 2
+      delete p.minSpice
+    } else if (/\b(teekha|tikha)\b/.test(original)) p.minSpice = 4
+    const portions = original.match(
+      /^(?:bhai |mujhe )*(do|teen|दो|तीन)\s+(?!not\b|you\b|we\b|i\b)/,
+    )
+    if (portions) p.quantity = ['do', 'दो'].includes(portions[1]!) ? 2 : 3
+  }
   if (p.restaurantName && !text.includes(p.restaurantName.toLowerCase()))
     delete p.restaurantName
   if (
@@ -139,7 +176,7 @@ export function ground(raw: Plan, message: string): Plan {
     if (!p.query && !p.cuisine && /\b(?:desserts?|sweets?)\b/.test(foodRequest))
       p.cuisine = 'Desserts'
     const browsing =
-      /\b(?:show|list|suggest|options|recommendations|browse|do not add|don.t add|don.t order|do not order)\b/.test(
+      /\b(?:show|list|suggest|options|recommendations|browse|do not add|don.t add|don.t order|do not order|dikhao|batao|mat karo|mat karna)\b|दिखाओ|मत करो/.test(
         text,
       )
     if (browsing) p.action = 'suggest'

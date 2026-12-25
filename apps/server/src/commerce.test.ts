@@ -89,6 +89,59 @@ async function account(budget = 500, diet = 'veg') {
   })
 }
 const item = { dishId: 'D0001' }
+test('group links limit additions, protect the host and invalidate existing previews', async () => {
+  const host = await account(1000),
+    friend = await account(500)
+  await host('group', 'POST', {}, 409)
+  await host('cart/items', 'POST', { dishId: 'D0005' })
+  const { code } = await host('group', 'POST', {})
+  const { confirmationId } = await host('orders/preview', 'POST', {})
+  const menu = await friend('group/menu', 'POST', { code })
+  assert.deepEqual(Object.keys(menu).sort(), ['items', 'restaurant'])
+  assert.ok(menu.items.some((d: { id: string }) => d.id === 'D0005'))
+  await friend('group/items', 'POST', { code, dishId: 'D0010' }, 409)
+  await friend('group/items', 'POST', { code, dishId: 'D0002' }, 409)
+  await friend(
+    'group/items',
+    'POST',
+    { code, dishId: 'D0005', quantity: 2 },
+    400,
+  )
+  await friend('group/items', 'POST', { code, dishId: 'D0005' })
+  assert.equal((await friend('cart')).total, 0)
+  assert.equal((await host('cart')).total, 572)
+  assert.equal(
+    (await host.submit(confirmationId)).data.error,
+    'STALE_CONFIRMATION',
+  )
+  const next = await host('group', 'POST', {})
+  await friend('group/menu', 'POST', { code }, 410)
+  await host('group', 'DELETE')
+  await friend('group/items', 'POST', { code: next.code, dishId: 'D0005' }, 410)
+  assert.equal((await host('orders')).length, 0)
+})
+test('guest diet and allergies, host budget and link expiry apply on direct additions', async () => {
+  const host = await account(700, 'nonveg'),
+    friend = await account()
+  await host('cart/items', 'POST', { dishId: 'D0005' })
+  const { code } = await host('group', 'POST', {})
+  await friend('profile', 'PATCH', { allergens: ['tree_nut'] })
+  for (const dishId of ['D0002', 'D0003'])
+    await friend('group/items', 'POST', { code, dishId }, 409)
+  const results = await Promise.allSettled(
+    [1, 2].map(() => friend('group/items', 'POST', { code, dishId: 'D0005' })),
+  )
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1)
+  assert.equal((await host('cart')).total, 572)
+  await Cart.updateOne(
+    { shareUntil: { $gt: new Date() } },
+    { $set: { shareUntil: new Date(0) } },
+  )
+  await friend('group/menu', 'POST', { code }, 410)
+  await host('cart', 'DELETE')
+  await friend('group/items', 'POST', { code, dishId: 'D0005' }, 410)
+  assert.equal((await host('cart')).total, 0)
+})
 const add = 'cart/items',
   preview = 'orders/preview'
 test('search uses matching dishes, ETA, profile and open restaurants', async () => {

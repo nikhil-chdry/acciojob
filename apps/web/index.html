@@ -47,6 +47,9 @@
                 <span>🍨</span>Something sweet <br />for dessert
               </button>
             </div>
+            <button id="now" data-prompt="Suggest food for right now">
+              ✦ Picks for right now
+            </button>
           </div>
           <div id="log" role="log"></div>
         </div>
@@ -60,6 +63,14 @@
               aria-label="Message Genie"
               required
             ></textarea
+            ><button
+              type="button"
+              id="speak"
+              title="Read replies aloud"
+              aria-label="Read replies aloud"
+              aria-pressed="false"
+            >
+              <i data-icon="sound"></i></button
             ><button
               type="button"
               id="mic"
@@ -93,6 +104,7 @@
               <p>Items you add with Genie will<br />show up here.</p>
             </div>
           </div>
+          <div id="sharing" hidden></div>
         </section>
         <section class="panel preferences">
           <h3>
@@ -104,6 +116,14 @@
         </section>
       </aside>
     </main>
+    <dialog id="group">
+      <h2>
+        Group order<button id="dismiss" aria-label="Close group order">
+          ×
+        </button>
+      </h2>
+      <div id="invite"></div>
+    </dialog>
     <dialog id="modal">
       <form id="settings">
         <h2>
@@ -154,6 +174,16 @@
               <option value="eggetarian">Eggetarian</option>
             </select></label
           >
+          <label
+            >Voice language<select id="lang">
+              <option value="en-IN">English (India)</option>
+              <option value="hi-IN">Hindi (India)</option>
+            </select></label
+          >
+          <p class="voice-note">
+            Voice features use your browser’s speech service. Review dictation
+            before sending.
+          </p>
           <label>Allergens to avoid</label>
           <div id="allergies"></div>
         </fieldset>

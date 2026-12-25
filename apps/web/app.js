@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id)
 const paths = {
+  sound: 'M3 9h4l5-5v16l-5-5H3Z M16 8q4 4 0 8M19 5q7 7 0 14',
   chat: 'M20 15a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3Z M8 9h7m-7 4h4',
   receipt: 'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2Z M9 9h6m-6 4h5',
   pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
@@ -146,6 +147,7 @@ function settings(next) {
   if (busy) return
   mode = next
   f.reset()
+  $('lang').value = localStorage.getItem('voice-language') || 'en-IN'
   const edit = mode === 'edit',
     login = mode === 'login'
   $('title').textContent = edit
@@ -178,6 +180,9 @@ function settings(next) {
   if (!$('modal').open) $('modal').showModal()
 }
 $('close').onclick = () => $('modal').close()
+$('modal').onclose = () => {
+  if (joinCode && !group.open) joinMenu()
+}
 $('edit').onclick = $('location').onclick = () => settings('edit')
 $('login').onclick = () => settings(profile.email ? 'edit' : 'login')
 $('switch').onclick = async () => {
@@ -212,6 +217,7 @@ f.onsubmit = async (e) => {
     if (mode === 'edit') {
       await guest()
       profile = await api('profile', body, 'PATCH')
+      localStorage.setItem('voice-language', $('lang').value)
       preferences()
       clearActions()
       await refresh()
@@ -247,6 +253,7 @@ function clearActions() {
 const basket = $('basket'),
   empty = basket.firstElementChild
 function render(cart) {
+  sharing(cart)
   basket.replaceChildren()
   $('count').textContent = $('badge').textContent = cart.items.reduce(
     (n, i) => n + i.quantity,
@@ -282,7 +289,9 @@ function render(cart) {
 }
 async function refresh() {
   try {
-    render(await api('cart'))
+    const cart = await api('cart')
+    if (cart.items.length) shareEnd = (await api('group')).expiresAt
+    render(cart)
   } catch (e) {
     basket.replaceChildren()
     el('p', basket, '', e.message)
@@ -419,6 +428,7 @@ function actions(box, result) {
 async function send(message) {
   message = message.trim()
   if (!message || busy) return
+  window.speechSynthesis?.cancel()
   lock(true)
   page()
   clearActions()
@@ -474,6 +484,13 @@ async function send(message) {
         'Connection interrupted. Check your cart and orders before retrying.',
       )
     text.textContent = result.text
+    if (result.weatherSource) {
+      const source = el('a', box, 'weather', 'Weather by Open-Meteo')
+      source.href = 'https://open-meteo.com/'
+      source.target = '_blank'
+      source.rel = 'noopener noreferrer'
+    }
+    if (readAloud) speak(result)
     actions(box, result)
     if (result.order) watchOrder(box, result.order)
   } catch (e) {
@@ -507,7 +524,8 @@ const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
 $('mic').hidden = !Speech
 $('mic').onclick = () => {
   const rec = new Speech()
-  rec.lang = 'en-IN'
+  window.speechSynthesis?.cancel()
+  rec.lang = localStorage.getItem('voice-language') || 'en-IN'
   rec.onresult = (e) => {
     $('message').value = e.results[0][0].transcript
     $('message').focus()
@@ -518,9 +536,215 @@ $('mic').onclick = () => {
     $('mic').disabled = false
     $('message').placeholder = 'Ask Genie for anything delicious…'
   }
-  rec.start()
+  try {
+    rec.start()
+  } catch {
+    return notice('Microphone unavailable. Please type instead.')
+  }
   $('mic').disabled = true
   $('message').placeholder = 'Listening…'
+}
+let readAloud = false
+$('speak').hidden = !window.speechSynthesis || !window.SpeechSynthesisUtterance
+$('speak').onclick = () => {
+  readAloud = !readAloud
+  $('speak').setAttribute('aria-pressed', String(readAloud))
+  $('speak').title = readAloud ? 'Mute spoken replies' : 'Read replies aloud'
+  if (readAloud) speak({ text: 'Spoken replies on.' })
+  else window.speechSynthesis.cancel()
+}
+function speak(result) {
+  // Keep addresses, order IDs and the contents of a confirmation out of audio.
+  const words = result.preview
+    ? result.preview.items.map((i) => i.quantity + ' ' + i.name).join(', ') +
+      '. Total ' +
+      result.preview.total +
+      ' rupees. Please review the order on screen.'
+    : result.text.replace(/[a-f0-9]{24}/gi, '').replace(/₹(\d+)/g, '$1 rupees')
+  const speech = new SpeechSynthesisUtterance(words)
+  speech.lang = localStorage.getItem('voice-language') || 'en-IN'
+  speech.onerror = (e) => {
+    if (!['canceled', 'interrupted'].includes(e.error))
+      notice('Speech unavailable for this voice.')
+  }
+  window.speechSynthesis.speak(speech)
+}
+const invite = $('invite'),
+  group = $('group')
+let joinCode = location.hash.match(/^#join=([a-zA-Z0-9_-]{43})$/)?.[1]
+let shareEnd,
+  shareTimer,
+  shareEpoch = 0
+$('dismiss').onclick = () => group.close()
+group.onclose = () => {
+  if (joinCode && !$('modal').open) {
+    history.replaceState(null, '', location.pathname)
+    joinCode = undefined
+  }
+  invite.replaceChildren()
+}
+async function shareLink() {
+  if (busy) return
+  lock(true)
+  try {
+    const { code, expiresAt } = await api('group', {})
+    shareEnd = expiresAt
+    await refresh()
+    invite.replaceChildren()
+    el(
+      'p',
+      invite,
+      '',
+      'Anyone with this link can add items for 30 minutes. Only you can check out. Creating a new link closes the old one.',
+    )
+    const url = el('input', invite)
+    url.readOnly = true
+    url.ariaLabel = 'Group link'
+    url.value = location.origin + '/#join=' + code
+    const copy = button(
+      invite,
+      'Copy link',
+      async () => {
+        try {
+          await navigator.clipboard.writeText(url.value)
+          copy.textContent = 'Copied'
+        } catch {
+          url.select()
+          copy.textContent = 'Select and copy the link'
+        }
+      },
+      'primary',
+    )
+    group.showModal()
+  } catch (e) {
+    notice(e.message)
+  } finally {
+    lock(false)
+  }
+}
+function sharing(cart) {
+  clearTimeout(shareTimer)
+  const epoch = ++shareEpoch
+  const panel = $('sharing')
+  panel.replaceChildren()
+  panel.hidden = !cart.items.length
+  if (panel.hidden) {
+    shareEnd = null
+    return
+  }
+  if (!shareEnd || Date.parse(shareEnd) <= Date.now()) {
+    button(panel, 'Start group order', shareLink)
+    return
+  }
+  el(
+    'small',
+    panel,
+    '',
+    'Group open until ' +
+      new Date(shareEnd).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+  )
+  button(panel, 'New link', shareLink)
+  button(panel, 'Stop sharing', async () => {
+    if (busy) return
+    lock(true)
+    try {
+      await api('group', undefined, 'DELETE')
+      await refresh()
+    } catch (e) {
+      notice(e.message)
+    } finally {
+      lock(false)
+    }
+  })
+  const poll = async () => {
+    if (epoch !== shareEpoch) return
+    if (!busy && !document.hidden) {
+      try {
+        const updated = await api('cart')
+        if (epoch !== shareEpoch) return
+        if (busy) {
+          shareTimer = setTimeout(poll, 5000)
+          return
+        }
+        if (JSON.stringify(updated.items) !== JSON.stringify(cart.items)) {
+          clearActions()
+          render(updated)
+          notice('Group cart changed. Review it again before ordering.')
+          return
+        }
+        if (Date.parse(shareEnd) <= Date.now()) {
+          sharing(updated)
+          return
+        }
+      } catch {
+        notice('Group updates paused. Retrying…')
+      }
+    }
+    if (epoch === shareEpoch) shareTimer = setTimeout(poll, 5000)
+  }
+  shareTimer = setTimeout(poll, 5000)
+}
+async function joinMenu(added) {
+  if (!joinCode) return
+  invite.replaceChildren()
+  if (!group.open) group.showModal()
+  const code = joinCode
+  const caption = el('p', invite, '', 'Finding eligible dishes…')
+  try {
+    await guest()
+    const menu = await api('group/menu', { code })
+    if (!group.open || code !== joinCode) return
+    caption.textContent =
+      menu.restaurant + ' · The host reviews and places the order.'
+    if (added) el('strong', invite, '', added + ' added to the group cart.')
+    const diet = [...fields.diet.options].find(
+      (o) => o.value === profile.diet,
+    ).text
+    button(
+      invite,
+      diet +
+        ' · ' +
+        (profile.allergens.map(friendly).join(', ') || 'No allergens set') +
+        ' · Edit',
+      () => {
+        group.close()
+        settings('edit')
+      },
+    )
+    if (!menu.items.length)
+      el(
+        'p',
+        invite,
+        '',
+        'No more dishes fit both profiles and the remaining host budget.',
+      )
+    for (const item of menu.items) {
+      const row = el('div', invite, 'item')
+      el('b', row, '', item.name + ' · ₹' + item.price)
+      if (item.allergens.length)
+        el(
+          'div',
+          row,
+          '',
+          'Contains ' + item.allergens.map(friendly).join(', '),
+        )
+      button(row, 'Add one', async () => {
+        for (const b of invite.querySelectorAll('button')) b.disabled = true
+        try {
+          await api('group/items', { code, dishId: item.id })
+          if (group.open) await joinMenu(item.name)
+        } catch (e) {
+          caption.textContent = e.message
+          for (const b of invite.querySelectorAll('button')) b.disabled = false
+        }
+      })
+    }
+  } catch (e) {
+    caption.textContent = e.message
+  }
 }
 preferences()
 render({ items: [] })
@@ -544,3 +768,4 @@ if (token) {
     lock(false)
   }
 }
+if (joinCode) await joinMenu()

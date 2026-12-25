@@ -5,6 +5,7 @@ import * as s from '../mcp/schemas.js'
 import { type Account, type Constraints, tighten } from '../guardrails.js'
 import { type Planner } from './gemini.js'
 import { ground } from './ground.js'
+import { currentPicks } from './context.js'
 
 type Pending =
   | {
@@ -54,8 +55,8 @@ const errors: Record<string, string> = {
 }
 class ToolError extends Error {}
 const approval =
-  /^(?:yes|yes please|yes,? place (?:it|the order)|confirm|confirm order|haan|han|हाँ|हां)[.!]?$/iu
-const decline = /^(?:no|nope|no thanks|nahi|नहीं)[.!]?$/iu
+  /^(?:yes|yes please|yes,? place (?:it|the order)|confirm|confirm order|haan|han|haan kar do|haan order kar do|हाँ|हां|हाँ कर दो)[.!]?$/iu
+const decline = /^(?:no|nope|no thanks|nahi|nahin|nahi rehne do|नहीं)[.!]?$/iu
 
 export async function turn(
   user: Account,
@@ -251,7 +252,11 @@ export async function turn(
         .toLowerCase()
         .replace(/^(?:order |add |get me )?(?:the )?/, '')
         .replace(/(?: one)?(?: please)?[.!]?$/, '')
-      const index = ['first', 'second', 'third'].indexOf(selection)
+      const index = [
+        /^(first|pehla|pehli|पहला)$/,
+        /^(second|dusra|doosra|दूसरा)$/,
+        /^(third|teesra|तीसरा)$/,
+      ].findIndex((r) => r.test(selection.replace(/ (wala|wali|वाला)$/, '')))
       if (suggestions) {
         const byName = suggestions.options.filter(
           (o) => o.name.toLowerCase() === selection,
@@ -265,7 +270,9 @@ export async function turn(
             quantity: suggestions.quantity,
             constraints: suggestions.limits,
           })
-          return await show()
+          return await show(
+            !/^(first|second|third)$/.test(selection) && index >= 0,
+          )
         }
         if (byName.length > 1)
           return reply('Which option number would you like?')
@@ -288,25 +295,56 @@ export async function turn(
       }
     }
     const cancelId = /^cancel order ([a-f0-9]{24})$/i.exec(message)?.[1]
-    const { plan, usage: cost } = cancelId
+    const context =
+      /^(suggest food for right now|abhi kya khaun|what should i eat right now)[?!.]?$/i.test(
+        message,
+      )
+        ? await currentPicks(user.location.city)
+        : undefined
+    const qty = /^(?:isko |ise )?(do|teen|दो|तीन) (?:kar do|कर दो)[.!]?$/i.exec(
+      message,
+    )
+    const { plan, usage: cost } = qty
       ? {
-          plan: { action: 'cancel' as const, target: cancelId.toLowerCase() },
+          plan: {
+            action: 'quantity' as const,
+            quantity: ['do', 'दो'].includes(qty[1]!.toLowerCase()) ? 2 : 3,
+            hinglish: true,
+          },
           usage: undefined,
         }
-      : await planner({
-          message,
-          previous: memory.previous,
-          city: user.location.city,
-          diet: user.diet,
-          allergens: user.allergens,
-          budget: user.budget,
-          cart: cart.items.map(({ dishId, name, quantity, spiceLevel }) => ({
-            dishId,
-            name,
-            quantity,
-            spiceLevel,
-          })),
-        })
+      : context
+        ? {
+            plan: {
+              action: 'suggest' as const,
+              hinglish: /abhi/i.test(message),
+            },
+            usage: undefined,
+          }
+        : cancelId
+          ? {
+              plan: {
+                action: 'cancel' as const,
+                target: cancelId.toLowerCase(),
+              },
+              usage: undefined,
+            }
+          : await planner({
+              message,
+              previous: memory.previous,
+              city: user.location.city,
+              diet: user.diet,
+              allergens: user.allergens,
+              budget: user.budget,
+              cart: cart.items.map(
+                ({ dishId, name, quantity, spiceLevel }) => ({
+                  dishId,
+                  name,
+                  quantity,
+                  spiceLevel,
+                }),
+              ),
+            })
     usage = cost
     const p = ground(plan, message)
     if (!['track', 'cancel', 'clear'].includes(p.action)) {
@@ -468,7 +506,10 @@ export async function turn(
     }
     const result = restaurantId
       ? await call('get_menu', s.menu, { restaurantId, ...search })
-      : await call('search_dishes', s.dishes, { ...search, limit: 5 })
+      : await call('search_dishes', s.dishes, {
+          ...search,
+          limit: context ? 50 : 5,
+        })
     if ('reason' in result && result.reason) {
       if (result.reason === 'UNAVAILABLE')
         return reply(
@@ -514,25 +555,38 @@ export async function turn(
         'I couldn’t find a match within your food, budget and delivery limits. Which other dish should I check?',
       )
     if (p.action === 'suggest') {
-      const options = eligible.slice(0, 3)
+      if (context)
+        eligible.sort((a, b) => context.score(b.name) - context.score(a.name))
+      const unique = eligible.filter(
+        (d, i) => eligible.findIndex((x) => x.name === d.name) === i,
+      )
+      const options = [
+        ...unique,
+        ...eligible.filter((d) => !unique.includes(d)),
+      ].slice(0, 3)
       memory.suggestions = { options, limits, quantity }
       memory.previous.push('Options: ' + options.map((d) => d.name).join(', '))
       return reply(
-        options
-          .map(
-            (d, i) =>
-              i +
-              1 +
-              '. ' +
-              d.name +
-              ' · ₹' +
-              d.price +
-              ' · ' +
-              d.etaMinutes +
-              ' min',
-          )
-          .join('\n') + '\nWhich would you like?',
-        { options },
+        (context ? context.label + ' · ' + user.location.city + '\n' : '') +
+          options
+            .map(
+              (d, i) =>
+                i +
+                1 +
+                '. ' +
+                d.name +
+                ' · ₹' +
+                d.price +
+                ' · ' +
+                d.etaMinutes +
+                ' min',
+            )
+            .join('\n') +
+          (p.hinglish ? '\nKaunsa chahiye?' : '\nWhich would you like?'),
+        {
+          options,
+          ...(context?.weather ? { weatherSource: 'Open-Meteo' } : {}),
+        },
       )
     }
     if (swapping)

@@ -27,7 +27,7 @@ async function advance(order: Purchase, now: number) {
       $set: { status: events.at(-1)!.status },
       $push: { events: { $each: events } },
     },
-    { new: true },
+    { returnDocument: 'after' },
   )
   return updated ?? (await Order.findById(order._id).orFail())
 }
@@ -99,7 +99,7 @@ export async function cancel(userId: string, id: string) {
       $set: { status: 'CANCELLED' },
       $push: { events: { status: 'CANCELLED', at: now } },
     },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (!order) throw new CommerceError(409, 'TOO_LATE_TO_CANCEL')
   return expose(order)

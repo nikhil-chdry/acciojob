@@ -24,6 +24,12 @@ flowchart LR
 5. A preview creates an expiring server-side confirmation. Genie holds the ID in session memory and shows the user the actual quote. Only a subsequent standalone approval enters the placement path. Orders above ₹2,000 require another approval. External MCP clients must present the preview to their user and collect approval themselves.
 6. Checkout rechecks the quote and consumes the confirmation within a transaction. This keeps expired, changed or concurrently replayed approvals from creating additional orders. The simulator advances status from elapsed time. Reads catch up after restarts. Authenticated SSE updates in chat stop after delivery or cancellation.
 
+## Shared carts, speech and contextual ranking
+
+An authenticated host creates or rotates a 30-minute invite with POST /api/group. The cart stores a digest and expiry. The raw code travels in the URL fragment and is submitted in JSON to POST /api/group/menu and /api/group/items with the friend's own bearer. A menu response contains the restaurant name and filtered dish fields. Guests cannot use the code as a checkout credential. DELETE /api/group revokes sharing. The write transaction rechecks the invitation, the guest's profile and the host's full quote. The cart version changes on addition, making prior approvals stale. The host remains the sole owner.
+
+The browser handles microphone transcripts and speech playback. Transcripts are editable before sending. The contextual command uses MCP search or the current restaurant menu, then ranks eligible dishes by Indian time and weather. Only public city-centre coordinates are sent to Open-Meteo. A 15-minute in-process cache coalesces concurrent weather requests. A 2.5-second timeout falls back to the time-of-day ranking.
+
 ## Hosting and failure modes
 
 Use one instance. Session tokens, profiles, carts and orders persist in Atlas. Dialogue memory, pending Genie approvals and rate counters live in the process. After a restart ask for a new preview. Running more than one instance requires shared conversation state and rate limits.

@@ -10,6 +10,7 @@
     "node": ">=20.19"
   },
   "scripts": {
+    "test:deployed": "node evals/deployed.mjs",
     "test:production": "node evals/production.mjs",
     "demo": "node --env-file=.env --import tsx evals/demo.mjs",
     "test:web": "node --import tsx evals/web.mjs",

@@ -2,11 +2,27 @@
 
 Twiggy Genie is a food-ordering assistant for six Indian cities. The web app and external MCP clients use the same commerce rules. Orders are simulated.
 
-[Architecture](ARCHITECTURE.md) · [Render deployment](DEPLOYMENT.md) · [Test report](TESTING.md)
+[Open Genie](https://twiggy-genie-attv.onrender.com/) · [Health](https://twiggy-genie-attv.onrender.com/health) · [Walkthrough](WALKTHROUGH.md) · [Architecture](ARCHITECTURE.md) · [Deployment](DEPLOYMENT.md) · [Test report](TESTING.md)
+
+## Try the deployed service
+
+Open Genie and choose a city, diet, allergens and budget under **Edit**. Try “Show me three dessert options”, then “the first one”. Check the cart and expand the tool trace. Reply “no” to decline the preview.
+
+For external clients, use Streamable HTTP at `https://twiggy-genie-attv.onrender.com/mcp`. Send `Authorization: Bearer <token>` with every request. An ordinary browser tab cannot initialize MCP. The free service may take a minute to wake up.
+
+```bash
+curl -sS https://twiggy-genie-attv.onrender.com/api/eval/token \
+  -H 'Content-Type: application/json' \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
+
+Use the returned token privately. Each request creates a new evaluation profile. To run the public acceptance checks with disposable profiles, use `npm run test:deployed` after installing dependencies. This uses the live service and Gemini quota. The tests clear their carts and revoke their sessions. Profile records remain in Atlas.
+
+## Local setup
 
 Use Node 22 and run `npm ci` at the repository root. Copy .env.example to .env only if no local configuration exists. Set the Gemini key and Atlas URI there. For a local run with disposable storage, use `npm run demo`.
 
-## Phase 7 web app
+## Web app
 
 Open [Twiggy Genie](http://127.0.0.1:4000/) after starting the server from the repository root. Express serves the web app, API and MCP endpoint on one origin. Include apps/web and the DM Sans npm package alongside dist in deployments. Gemini and MongoDB credentials stay on the server.
 
@@ -16,11 +32,11 @@ Open [Twiggy Genie](http://127.0.0.1:4000/) after starting the server from the r
 - The browser subscribes to authenticated `GET /api/orders/:id/events` for status updates in chat. The Orders view refreshes every five seconds while there are active orders. Dictation requires browser speech recognition and microphone permission. Review the transcript before sending.
 - Run `npm run test:web` with Chrome installed for mobile and desktop checks, auth, preferences, suggestions, checkout and cancellation. To test live suggestions in PowerShell, run `$env:WEB_LIVE='1'; node --env-file=.env --import tsx evals/web.mjs`. Both tests use disposable local data.
 
-## Phase 6 verification
+## Verification
 
 Run `npm test` for the 45 automated tests and `npm run eval:replay` for 60 saved Gemini plans. Use `npm run eval` with a configured Gemini key for a fresh live run.
 
-The full live run passed 59/60 first turns with zero detected constraint violations. It averaged 2.33 tool calls and 2.92 seconds per turn including retries. Gemini reported 58,242 input and 2,261 output tokens. Billing rates were unavailable. After fixing the missed Jain request, all five targeted live retests and all 60 offline plan replays passed. See [test coverage, scoring and reproduction](TESTING.md).
+The full Gemini run passed 59/60 first turns with zero detected constraint violations. It averaged 2.33 tool calls and 2.92 seconds per turn including retries. Gemini reported 58,242 input and 2,261 output tokens. At the [standard paid Gemini 3.1 Flash-Lite rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite) of $0.25 per million text input tokens and $1.50 per million output tokens, the estimated cost was **$0.017952** for reported usage. Actual billing depends on the account tier and any unreported usage. After fixing the missed Jain request, all five targeted live retests and all 60 offline plan replays passed. See [test coverage, scoring and reproduction](TESTING.md).
 
 ## Start the API
 
@@ -41,9 +57,10 @@ Send JSON to the following endpoints. For authenticated calls set `Authorization
 
 ```powershell
 $body = '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
-$session = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:4000/api/eval/token -ContentType application/json -Body $body
+$base = 'https://twiggy-genie-attv.onrender.com' # or http://127.0.0.1:4000 for local testing
+$session = Invoke-RestMethod -Method Post -Uri "$base/api/eval/token" -ContentType application/json -Body $body
 $headers = @{Authorization = "Bearer " + $session.token}
-Invoke-RestMethod -Uri http://127.0.0.1:4000/api/profile -Headers $headers
+Invoke-RestMethod -Uri "$base/api/profile" -Headers $headers
 ```
 
 The evaluation endpoint returns only the token. MCP uses the same bearer credential. The API accepts veg, jain, eggetarian and nonveg. Evaluation budgets default to ₹500. Addresses without coordinates use a city reference point from apps/server/src/profile.ts. This is an approximation, with no street geocoding. Passwords use Argon2id and only a SHA-256 digest of each random session token is persisted. Session expiry does not delete the user record.
@@ -57,7 +74,7 @@ Using the test session above, try the following PowerShell commands.
 ```powershell
 function Send-GenieMessage([string]$message) {
   $body = @{message=$message} | ConvertTo-Json
-  Invoke-RestMethod -Uri http://127.0.0.1:4000/api/chat -Method Post -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $body
+  Invoke-RestMethod -Uri "$base/api/chat" -Method Post -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $body
 }
 Send-GenieMessage 'Order something spicy under 300 in 30 minutes, vegetarian, no peanuts'
 Send-GenieMessage 'Make it two'
@@ -91,7 +108,7 @@ The server accepts non-browser clients without Origin. If a client sends Origin,
 Use Node 22.24.0 for the included Inspector 2.20.0. With the API running, use the disposable evaluation token generated above in the same PowerShell session. Keep the token out of screenshots and shared logs. CLI headers can be visible in the local process list.
 
 ```powershell
-$endpoint = 'http://127.0.0.1:4000/mcp'
+$endpoint = "$base/mcp"
 $header = "Authorization: Bearer " + $session.token
 npx.cmd --no-install mcp-inspector --cli $endpoint --transport http --header $header --method tools/list
 npx.cmd --no-install mcp-inspector --cli $endpoint --transport http --header $header --method tools/call --tool-name view_cart
@@ -151,7 +168,7 @@ All routes below require the bearer token. Run against Atlas or a MongoDB replic
 Search and menus support q, cuisine, veg=true, minPrice, maxPrice, minRating, minSpice, maxSpice and maxEta. Rating applies to restaurants on restaurant search and to dishes on menus and dish search. Filters are inclusive. Profile diet, allergens and budget always apply. `veg=false` leaves the profile diet unchanged. Example using the headers from the test token section above
 
 ```powershell
-$api = 'http://127.0.0.1:4000/api'
+$api = "$base/api"
 Invoke-RestMethod -Headers $headers -Uri "$api/dishes/search?minSpice=4&maxPrice=299&maxEta=30"
 Invoke-RestMethod -Headers $headers -Method Post -Uri "$api/cart/items" -ContentType application/json -Body '{"dishId":"D0001"}'
 $preview = Invoke-RestMethod -Headers $headers -Method Post -Uri "$api/orders/preview"

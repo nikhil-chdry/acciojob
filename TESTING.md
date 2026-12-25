@@ -1,9 +1,15 @@
-# Phase 6 test report
+# Twiggy Genie test report
+
+## Public deployment checks
+
+All 17 checks in `npm run test:deployed` passed against the hosted service running commit `0589caa`. They cover health and web availability, bearer auth, typed tools, restaurant and menu data, dietary and allergen restrictions, closed venues, total budget, isolated carts, a valid preview, rejection of missing approval and a streamed Gemini response. Neither test profile placed an order. The script uses two new evaluation profiles, clears their carts and revokes both sessions. It does not erase profile records.
+
+## Local and model evaluation
 
 | Run | Passed | What it measures |
 | --- | ---: | --- |
 | TypeScript build | Yes | Server, database and eval code |
-| Automated tests | 44/44 | Catalogue, auth, commerce, MCP and Genie |
+| Automated tests | 45/45 | Catalogue, auth, commerce, MCP and Genie, including option counts versus portions |
 | MCP with Inspector enabled | 13/13 | Repeats MCP tests and adds the official CLI |
 | [Full live run](evals/results/live.json) | 59/60 | Gemini 3.1 Flash Lite, before the final fixes |
 | [Targeted live rerun](evals/results/subset.json) | 5/5 | Cases 3, 8, 37, 48 and 59 after fixes |
@@ -38,4 +44,4 @@ For the extra Inspector check in PowerShell with Node 22 and dependencies instal
 
 Set GOOGLE_GENERATIVE_AI_API_KEY in .env for live requests. Run `npm run eval` for all cases or `npm run eval -- 3 8 37 48 59` for the targeted set. These replace live.json or subset.json respectively. Replay replaces replay.json and uses the fixed [plan fixtures](evals/results/plans.json). It makes no model calls.
 
-The full run averaged 2.33 MCP calls and 2,917 ms per turn including retries for two availability errors and one rate limit. Timing excludes profile setup, scoring and pauses between cases. Successful responses reported 58,242 input and 2,261 output tokens. Set EVAL_INPUT_USD_PER_MILLION and EVAL_OUTPUT_USD_PER_MILLION to your applicable rates for a cost estimate. This excludes unreported usage from failed attempts. Replay has zero model cost.
+The full run averaged 2.33 MCP calls and 2,917 ms per turn including retries for two availability errors and one rate limit. Timing excludes profile setup, scoring and pauses between cases. Successful responses reported 58,242 input and 2,261 output tokens. Using [Gemini 3.1 Flash-Lite standard paid rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite), the estimate is (58,242 × $0.25 + 2,261 × $1.50) / 1,000,000 = $0.017952. This excludes unreported usage from failed attempts. Set EVAL_INPUT_USD_PER_MILLION and EVAL_OUTPUT_USD_PER_MILLION to your applicable rates for a fresh estimate. Replay has zero model cost.

@@ -150,8 +150,10 @@ try {
     }, 0)
   const input = sum('input')
   const output = sum('output')
-  const inputRate = Number(process.env.EVAL_INPUT_USD_PER_MILLION)
-  const outputRate = Number(process.env.EVAL_OUTPUT_USD_PER_MILLION)
+  // Standard text rates documented in TESTING.md. Never apply to other models.
+  const standard = (process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite') === 'gemini-3.1-flash-lite'
+  const inputRate = Number(process.env.EVAL_INPUT_USD_PER_MILLION ?? (standard ? 0.25 : NaN))
+  const outputRate = Number(process.env.EVAL_OUTPUT_USD_PER_MILLION ?? (standard ? 1.5 : NaN))
   const cost = (input * inputRate + output * outputRate) / 1e6
   console.log({
     completed: rows.length,

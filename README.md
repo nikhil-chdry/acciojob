@@ -29,6 +29,34 @@ Use the returned token privately. Each request creates a new evaluation profile.
 
 Use Node 22 and run `npm ci` at the repository root. Copy .env.example to .env only if no local configuration exists. Set the Gemini key and Atlas URI there. For a local run with disposable storage, use `npm run demo`.
 
+The [environment template](.env.example) lists the two required secrets and optional Gemini model and MCP origin settings. For a persistent local run, configure Atlas, run `npm run db:seed` once for a new database, then run `npm run dev`.
+
+## Test logins
+
+| What to test | How to get access |
+| --- | --- |
+| Web guest | Open the live demo in a private window. Send a message or save preferences to create an isolated guest profile. |
+| Signup and sign-in | Open **Sign in → Create account**. Use a unique test address such as `reviewer-<unique-suffix>@example.com`, a password you choose with at least 12 characters, and a fictional delivery address. Sign out and sign back in with the same email and password. |
+| Automated signup and sign-in | Run `npm run test:web` with Chrome installed. The browser test creates its own account, checks signup, logout and login, and uses an isolated database. |
+| MCP evaluation | Follow the [test-token instructions](#test-token) to create a fresh profile and 24-hour bearer token. |
+
+## Feature status
+
+| Brief item | Status |
+| --- | --- |
+| M1–M2 · Auth, profiles and commerce | Implemented and deployed with Atlas, catalogue filters and the simulated order lifecycle. |
+| M3 · MCP | Implemented at `/mcp` with all eight required tools, typed schemas and per-user bearer auth. |
+| M4–M5 · Genie and guardrails | Implemented with Gemini planning, MCP calls, a streamed tool trace, live cart and server-enforced confirmation and food constraints. |
+| M6 · Evaluations | Implemented with 40 supplied intents and 20 extra scenarios. See the [test report](TESTING.md). |
+| G1–G3 and bonus | Streaming and order status, recall of a single-item delivered order, Hinglish, browser speech, shared group carts and contextual recommendations. Speech and weather depend on provider availability. |
+
+## AI usage log
+
+| AI tool | How it was used | Verification |
+| --- | --- | --- |
+| OpenAI Codex | Helped design, implement and debug the commerce API, MCP server, frontend, tests, documentation and deployment. | Build, browser, MCP Inspector, policy and checkout tests. GitHub Actions verifies the build and runs regression and replay checks. |
+| Gemini 3.1 Flash-Lite | Interprets messages into typed action plans. Live evaluation uses the same planner integration. | The server validates each plan and applies auth, catalogue rules and confirmation checks in code. Live and recorded runs are listed separately in the [test report](TESTING.md). |
+
 ## Web app
 
 Open [Twiggy Genie](http://127.0.0.1:4000/) after starting the server from the repository root. Express serves the web app, API and MCP endpoint on one origin. Include apps/web and the DM Sans npm package alongside dist in deployments. Gemini and MongoDB credentials stay on the server.

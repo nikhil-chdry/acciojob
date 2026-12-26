@@ -67,6 +67,18 @@ async function run() {
   await check('Typed MCP tools', async () => {
     const { tools } = await a.client.listTools()
     assert.equal(tools.length, 14)
+    const names = new Set(tools.map((tool) => tool.name))
+    const required = [
+      'search_restaurants',
+      'get_menu',
+      'add_to_cart',
+      'view_cart',
+      'preview_order',
+      'place_order',
+      'track_order',
+      'cancel_order',
+    ]
+    for (const name of required) assert.ok(names.has(name), 'Missing tool ' + name)
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object')
       assert.equal(t.outputSchema.type, 'object')

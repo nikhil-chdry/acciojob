@@ -485,10 +485,24 @@ async function send(message) {
       )
     text.textContent = result.text
     if (result.weatherSource) {
-      const source = el('a', box, 'weather', 'Weather by Open-Meteo')
-      source.href = 'https://open-meteo.com/'
+      const met = result.weatherSource === 'MET Norway'
+      const source = el(
+        'a',
+        box,
+        'weather',
+        met
+          ? 'Forecast by MET Norway · rounded for food picks'
+          : 'Weather by Open-Meteo',
+      )
+      source.href = met
+        ? 'https://api.met.no/weatherapi/locationforecast/2.0/documentation'
+        : 'https://open-meteo.com/'
       source.target = '_blank'
       source.rel = 'noopener noreferrer'
+      const license = el('a', box, 'weather', 'CC BY 4.0')
+      license.href = 'https://creativecommons.org/licenses/by/4.0/'
+      license.target = '_blank'
+      license.rel = 'noopener noreferrer'
     }
     if (readAloud) speak(result)
     actions(box, result)

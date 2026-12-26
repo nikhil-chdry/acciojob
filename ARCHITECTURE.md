@@ -28,7 +28,7 @@ flowchart LR
 
 An authenticated host creates or rotates a 30-minute invite with POST /api/group. The cart stores a digest and expiry. The raw code travels in the URL fragment and is submitted in JSON to POST /api/group/menu and /api/group/items with the friend's own bearer. A menu response contains the restaurant name and filtered dish fields. Guests cannot use the code as a checkout credential. DELETE /api/group revokes sharing. The write transaction rechecks the invitation, the guest's profile and the host's full quote. The cart version changes on addition, making prior approvals stale. The host remains the sole owner.
 
-The browser handles microphone transcripts and speech playback. Transcripts are editable before sending. The contextual command uses MCP search or the current restaurant menu, then ranks eligible dishes by Indian time and weather. Only public city-centre coordinates are sent to Open-Meteo. A 15-minute in-process cache coalesces concurrent weather requests. A 2.5-second timeout falls back to the time-of-day ranking.
+The browser handles microphone transcripts and speech playback. Transcripts are editable before sending. The contextual command uses MCP search or the current restaurant menu, then ranks eligible dishes by Indian time and weather. Only public city-centre coordinates are sent to Open-Meteo or the fallback [MET Norway forecast](https://api.met.no/weatherapi/locationforecast/2.0/documentation). Readings are rounded for display and ranked under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The cache coalesces requests for 15 minutes or longer when the MET expiry requires it. If both providers fail, time-of-day ranking still works.
 
 ## Hosting and failure modes
 

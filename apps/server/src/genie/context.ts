@@ -6,7 +6,9 @@ const observation = z.object({
   temperature_2m: z.number(),
   precipitation: z.number().nonnegative(),
 })
-type Weather = z.infer<typeof observation>
+type Weather = z.infer<typeof observation> & {
+  source?: 'MET Norway' | 'Open-Meteo'
+}
 const cache = new Map<
   City,
   { until: number; reading: Promise<Weather | undefined> }
@@ -23,7 +25,8 @@ async function weather(city: City) {
     longitude: String(lng),
     current: 'temperature_2m,precipitation',
   }).toString()
-  const reading = fetch(url, {
+  const until = Date.now() + 900000
+  const reading: Promise<Weather | undefined> = fetch(url, {
     signal: AbortSignal.timeout(2500),
     redirect: 'error',
   })
@@ -31,7 +34,38 @@ async function weather(city: City) {
       r.ok ? observation.parse((await r.json()).current) : undefined,
     )
     .catch(() => undefined)
-  cache.set(city, { reading, until: Date.now() + 900000 })
+    .then(async (primary) => {
+      if (primary) return primary
+      const fallback = new URL(
+        'https://api.met.no/weatherapi/locationforecast/2.0/compact',
+      )
+      fallback.search = new URLSearchParams({
+        lat: lat.toFixed(4),
+        lon: lng.toFixed(4),
+      }).toString()
+      const r = await fetch(fallback, {
+        headers: {
+          'User-Agent':
+            'TwiggyGenie/1.0 https://github.com/nikhil-chdry/acciojob',
+        },
+        redirect: 'error',
+        signal: AbortSignal.timeout(5000),
+      })
+      if (!r.ok) return undefined
+      const expires = Date.parse(r.headers.get('expires') ?? '')
+      const current = cache.get(city)
+      if (current && expires > current.until) current.until = expires
+      const data = (await r.json()).properties.timeseries[0].data
+      return {
+        ...observation.parse({
+          temperature_2m: data.instant.details.air_temperature,
+          precipitation: data.next_1_hours.details.precipitation_amount,
+        }),
+        source: 'MET Norway' as const,
+      }
+    })
+    .catch(() => undefined)
+  cache.set(city, { reading, until })
   return reading
 }
 export function mealContext(hour: number, w?: Weather) {
@@ -56,9 +90,16 @@ export function mealContext(hour: number, w?: Weather) {
     label:
       name +
       (w
-        ? ' · ' + Math.round(w.temperature_2m) + '°C' + (wet ? ' · Rain' : '')
+        ? ' · ' +
+          Math.round(w.temperature_2m) +
+          '°C' +
+          (wet
+            ? w.source === 'MET Norway'
+              ? ' · Rain forecast'
+              : ' · Rain'
+            : '')
         : ''),
-    weather: !!w,
+    weather: w ? (w.source ?? 'Open-Meteo') : false,
     score: (dish: string) =>
       Number(foods.test(dish)) + (extra?.test(dish) ? 2 : 0),
   }

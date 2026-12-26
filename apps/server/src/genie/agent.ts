@@ -585,7 +585,7 @@ export async function turn(
           (p.hinglish ? '\nKaunsa chahiye?' : '\nWhich would you like?'),
         {
           options,
-          ...(context?.weather ? { weatherSource: 'Open-Meteo' } : {}),
+          ...(context?.weather ? { weatherSource: context.weather } : {}),
         },
       )
     }

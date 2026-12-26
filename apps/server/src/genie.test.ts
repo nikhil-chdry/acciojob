@@ -9,6 +9,7 @@ import { seed } from '../../../packages/database/src/importer.js'
 import { load } from '../../../packages/database/src/catalog.js'
 import { ground } from './genie/ground.js'
 import { mealContext } from './genie/context.js'
+import { simulate } from './orders.js'
 import {
   User,
   Cart,
@@ -20,6 +21,7 @@ import { gemini, planSchema, type Plan, type Context } from './genie/gemini.js'
 
 let db: MongoMemoryReplSet, server: Server, base: string
 const plans: Record<string, Plan> = {
+  'my usual': { action: 'usual' },
   'Do not order anything': { action: 'order', query: 'idli' },
   'Bhai idli dikhao': { action: 'order', query: 'idli' },
   'something nice': {
@@ -178,6 +180,19 @@ test('multi-turn quantity, milder swap, isolated approval, tracking and cancella
   assert.equal((await a.chat('track')).order.status, 'PLACED')
   assert.match((await a.chat('cancel')).text, /Cancel order/)
   assert.equal((await a.chat('haan')).order.status, 'CANCELLED')
+})
+test('usual uses the caller’s delivered order and still requires approval', async () => {
+  const a = await session()
+  const b = await session()
+  await a.send('cart/items', { dishId: 'D0005' })
+  await a.chat('preview')
+  assert.equal((await a.chat('yes')).order.status, 'PLACED')
+  await simulate(Date.now() + 91_000)
+  const result = await a.chat('my usual')
+  assert.equal(result.preview.items[0].dishId, 'D0005')
+  assert.equal((await a.send('orders')).length, 1)
+  assert.match((await b.chat('my usual')).text, /find a delivered order/)
+  assert.equal((await b.send('cart')).total, 0)
 })
 test('negative reply and two distinct approvals for expensive orders', async () => {
   const a = await session(3000)

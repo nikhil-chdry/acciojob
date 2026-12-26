@@ -134,7 +134,7 @@ try {
     )
     const name = replay ? 'replay' : selected.length ? 'subset' : 'live'
     writeFileSync(
-      'evals/results/' + name + '.json',
+      process.env.TWIGGY_EVAL_OUTPUT || 'evals/results/' + name + '.json',
       JSON.stringify(rows, null, 2) + '\n',
     )
     if (quota >= 2) break

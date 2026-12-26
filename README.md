@@ -2,7 +2,7 @@
 
 Twiggy Genie is a food-ordering assistant for six Indian cities. The web app and external MCP clients use the same commerce rules. Orders are simulated.
 
-[Open Genie](https://twiggy-genie-attv.onrender.com/) · [Health](https://twiggy-genie-attv.onrender.com/health) · [Walkthrough](WALKTHROUGH.md) · [Architecture](ARCHITECTURE.md) · [Deployment](DEPLOYMENT.md) · [Test report](TESTING.md)
+[Open Genie](https://twiggy-genie-attv.onrender.com/) · [Health](https://twiggy-genie-attv.onrender.com/health) · [Submission checklist](SUBMISSION.md) · [Walkthrough](WALKTHROUGH.md) · [Architecture](ARCHITECTURE.md) · [Deployment](DEPLOYMENT.md) · [Test report](TESTING.md)
 
 ## Try the deployed service
 
@@ -41,9 +41,9 @@ Open [Twiggy Genie](http://127.0.0.1:4000/) after starting the server from the r
 
 ## Verification
 
-Run `npm test` for the 50 automated tests and `npm run eval:replay` for 60 saved Gemini plans. Use `npm run eval` with a configured Gemini key for a fresh live run.
+Run `npm test` for the 51 automated tests and `npm run eval:replay` for 60 saved Gemini plans. Use `npm run eval` with a configured Gemini key for a fresh live run.
 
-The full Gemini run passed 59/60 first turns with zero detected constraint violations. It averaged 2.33 tool calls and 2.92 seconds per turn including retries. Gemini reported 58,242 input and 2,261 output tokens. At the [standard paid Gemini 3.1 Flash-Lite rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite) of $0.25 per million text input tokens and $1.50 per million output tokens, the estimated cost was **$0.017952** for reported usage. Actual billing depends on the account tier and any unreported usage. After fixing the missed Jain request, all five targeted live retests and all 60 offline plan replays passed. See [test coverage, scoring and reproduction](TESTING.md).
+The final live Gemini run passed **40/40 supplied intents** with zero detected constraint violations. For those 40 cases it averaged **2.10 MCP tool calls** and **2.82 seconds** per turn including retries. The estimated cost for 38,807 input and 1,552 output tokens was **$0.01203 USD** at the standard paid Gemini 3.1 Flash-Lite rates. Actual billing depends on the account tier and reported usage. The original Jain case failure and its fix are documented in the [test report](TESTING.md).
 
 ## Start the API
 

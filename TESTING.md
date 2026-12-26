@@ -2,16 +2,19 @@
 
 ## Public deployment checks
 
-All 17 checks in `npm run test:deployed` passed against the hosted service running commit `0589caa`. They cover health and web availability, bearer auth, typed tools, restaurant and menu data, dietary and allergen restrictions, closed venues, total budget, isolated carts, a valid preview, rejection of missing approval and a streamed Gemini response. Neither test profile placed an order. The script uses two new evaluation profiles, clears their carts and revokes both sessions. It does not erase profile records.
+All 17 checks in `npm run test:deployed` passed in the submission audit against the hosted service running commit `a91a25c`. They cover health and web availability, bearer auth, typed tools, restaurant and menu data, dietary and allergen restrictions, closed venues, total budget, isolated carts, a valid preview, rejection of missing approval and a streamed Gemini response. Neither test profile placed an order. The script uses two new evaluation profiles, clears their carts and revokes both sessions. Profile records remain in Atlas.
 
 ## Local and model evaluation
+
+The [submission run](evals/results/submission-live.json) passed 40/40 supplied intents and 20/20 additional scenarios with zero detected constraint violations. Across the 40 supplied cases, the average was 2.10 MCP tool calls and 2,820 ms per turn, including one successful retry after rate limiting. Estimated usage cost was $0.01203 USD for 38,807 input and 1,552 output tokens at [standard paid Gemini 3.1 Flash-Lite rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite). Across all 60 cases the averages were 2.35 calls and 2,992 ms, with $0.01796 USD in estimated usage for 58,242 input and 2,264 output tokens.
 
 | Run | Passed | What it measures |
 | --- | ---: | --- |
 | TypeScript build | Yes | Server, database and eval code |
-| Automated tests | 50/50 | Catalogue, auth, commerce, MCP, Genie, group orders, Hinglish and context ranking |
+| Automated tests | 51/51 | Catalogue, auth, commerce, MCP, Genie, ordering history, group orders, Hinglish and context ranking |
 | MCP with Inspector enabled | 13/13 | Repeats MCP tests and adds the official CLI |
-| [Full live run](evals/results/live.json) | 59/60 | Gemini 3.1 Flash Lite, before the final fixes |
+| [Submission live run](evals/results/submission-live.json) | 60/60 | Final Gemini 3.1 Flash-Lite run on all supplied and additional scenarios |
+| [Original live run](evals/results/live.json) | 59/60 | Gemini 3.1 Flash-Lite run before the final fixes |
 | [Targeted live rerun](evals/results/subset.json) | 5/5 | Cases 3, 8, 37, 48 and 59 after fixes |
 | [Recorded plans](evals/results/replay.json) | 60/60 | Updated code with frozen model decisions |
 
@@ -48,6 +51,6 @@ npm run eval:replay
 
 For the extra Inspector check in PowerShell with Node 22 and dependencies installed, run `$env:RUN_INSPECTOR='1'` then `npm test`.
 
-Set GOOGLE_GENERATIVE_AI_API_KEY in .env for live requests. Run `npm run eval` for all cases or `npm run eval -- 3 8 37 48 59` for the targeted set. These replace live.json or subset.json respectively. Replay replaces replay.json and uses the fixed [plan fixtures](evals/results/plans.json). It makes no model calls.
+Set GOOGLE_GENERATIVE_AI_API_KEY in .env for live requests. Run `npm run eval` for all cases or `npm run eval -- 3 8 37 48 59` for the targeted set. These replace live.json or subset.json respectively. Replay replaces replay.json and uses the fixed [plan fixtures](evals/results/plans.json). It makes no model calls. Set TWIGGY_EVAL_OUTPUT to an alternate JSON path in an existing directory to preserve historical files.
 
 The full run averaged 2.33 MCP calls and 2,917 ms per turn including retries for two availability errors and one rate limit. Timing excludes profile setup, scoring and pauses between cases. Successful responses reported 58,242 input and 2,261 output tokens. Using [Gemini 3.1 Flash-Lite standard paid rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite), the estimate is (58,242 × $0.25 + 2,261 × $1.50) / 1,000,000 = $0.017952. This excludes unreported usage from failed attempts. Set EVAL_INPUT_USD_PER_MILLION and EVAL_OUTPUT_USD_PER_MILLION to your applicable rates for a fresh estimate. Replay has zero model cost.
